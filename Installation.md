@@ -362,7 +362,7 @@ sudo ufw enable
 sudo ufw status
 ```
 
-### Schritt 10: Ersten Admin erstellen
+### Schritt 10: Ersten Admin erstellen (Optional - Alternativ über Setup assistent)
 
 ```bash
 # Zur Anwendung gehen
