@@ -2,7 +2,7 @@
 
 Diese Anleitung führt Sie Schritt für Schritt durch die Installation von Prismateams **mit** OnlyOffice Document Server Integration. Diese Variante ermöglicht die Online-Bearbeitung von Dokumenten direkt im Browser.
 
-> **Hinweis:** Für eine schnelle Installation ohne Dokumenteneditor folgen Sie der [Installation ohne OnlyOffice](Installation.md).
+> **Hinweis:** Für eine schnelle Installation ohne Dokumenteneditor folgen Sie der [Installation ohne OnlyOffice](Installation).
 
 ## 📋 Voraussetzungen
 
@@ -503,7 +503,7 @@ sudo chmod -R 755 /var/www/teamportal
 sudo chmod -R 775 /var/www/teamportal/uploads
 ```
 
-Weitere Hilfe finden Sie im [Troubleshooting](Troubleshooting.md) Bereich.
+Weitere Hilfe finden Sie im [Troubleshooting](Troubleshooting) Bereich.
 
 ---
 
@@ -601,8 +601,8 @@ Mit OnlyOffice können Sie folgende Dateitypen direkt im Browser bearbeiten:
 
 Nach erfolgreicher Installation:
 
-1. Lesen Sie die [Einrichtungsanleitung](Einrichtung.md) für die Konfiguration
-2. Erkunden Sie die [Modul-Dokumentationen](Module/) für detaillierte Erklärungen
+1. Lesen Sie die [Einrichtungsanleitung](Einrichtung) für die Konfiguration
+2. Erkunden Sie die [Modul-Dokumentationen](Home) für detaillierte Erklärungen
 3. Testen Sie die OnlyOffice-Integration mit verschiedenen Dokumenttypen
 4. Konfigurieren Sie [E-Mail-Einstellungen](Einrichtung.md#e-mail-konfiguration) falls benötigt
 
