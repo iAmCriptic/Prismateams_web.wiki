@@ -145,7 +145,6 @@ Dieses Wiki ist in mehrere Bereiche unterteilt:
 
 - **Installation & Einrichtung**: Schritt-für-Schritt Anleitungen
 - **Module**: Detaillierte Erklärungen zu jedem Modul
-- **Deployment**: Produktions-Deployment auf Ubuntu Server
 - **API**: RESTful API Referenz für Entwickler
 - **Sicherheit**: Best Practices und Sicherheitsrichtlinien
 - **Troubleshooting**: Lösungen für häufige Probleme
