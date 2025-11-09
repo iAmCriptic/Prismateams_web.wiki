@@ -41,4 +41,4 @@ Dieser Abschnitt beschreibt, wie sich Browser auf unterschiedlichen Plattformen 
 
 ---
 
-*Letzte Aktualisierung: {{DATUM_EINFÜGEN}}*
+*Letzte Aktualisierung: NOV 2025*
