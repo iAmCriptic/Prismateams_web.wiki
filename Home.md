@@ -37,6 +37,7 @@ Willkommen im Prismateams Wiki! Dieses Wiki bietet eine umfassende Dokumentation
 - [Sicherheit](Sicherheit) - Sicherheitsrichtlinien und Best Practices
 - [Troubleshooting](Troubleshooting) - Häufige Probleme und Lösungen
 - [Entwicklung](Entwicklung) - Entwickler-Dokumentation
+- [Q&A](Q&A) - Frage Antwort
 
 ---
 
