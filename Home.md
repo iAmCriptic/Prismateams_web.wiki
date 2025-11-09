@@ -1,4 +1,3 @@
-Welcome to the Prismateams_web wiki!
 # Prismateams - Team Portal Wiki
 
 ![Prismateams Logo](images/logo.png)
@@ -15,18 +14,18 @@ Willkommen im Prismateams Wiki! Dieses Wiki bietet eine umfassende Dokumentation
 
 ### 📚 Modul-Dokumentationen
 
-- [Dashboard](Module/Dashboard) - Übersicht und Schnellzugriff
-- [Chat-System](Module/Chat) - Gruppen-Chats, Direktnachrichten und Push-Benachrichtigungen
-- [Dateiverwaltung](Module/Dateiverwaltung) - Cloud-Speicher, OnlyOffice Integration, Versionierung
-- [Kalender](Module/Kalender) - Termine, Teilnahme, öffentliche Kalender-Feeds
-- [E-Mail-Client](Module/Email) - IMAP/SMTP Integration, E-Mail-Verwaltung
-- [Zugangsdaten](Module/Zugangsdaten) - Sichere Passwortverwaltung
-- [Bedienungsanleitungen](Module/Bedienungsanleitungen) - PDF-Verwaltung und Dokumentation
-- [Canvas](Module/Canvas) - Kreativbereich mit dynamischen Textfeldern
-- [Inventar-Verwaltung](Module/Inventar) - Produktverwaltung, QR-Codes, Ausleihsystem
-- [Wiki](Module/Wiki) - Internes Wiki-System
-- [Kommentare](Module/Kommentare) - Kommentar-System für verschiedene Module
-- [Einstellungen](Module/Einstellungen) - Benutzer- und Systemeinstellungen
+- [Dashboard](Dashboard) - Übersicht und Schnellzugriff
+- [Chat-System](Chat) - Gruppen-Chats, Direktnachrichten und Push-Benachrichtigungen
+- [Dateiverwaltung](Dateiverwaltung) - Cloud-Speicher, OnlyOffice Integration, Versionierung
+- [Kalender](Kalender) - Termine, Teilnahme, öffentliche Kalender-Feeds
+- [E-Mail-Client](Email) - IMAP/SMTP Integration, E-Mail-Verwaltung
+- [Zugangsdaten](Zugangsdaten) - Sichere Passwortverwaltung
+- [Bedienungsanleitungen](Bedienungsanleitungen) - PDF-Verwaltung und Dokumentation
+- [Canvas](Canvas) - Kreativbereich mit dynamischen Textfeldern
+- [Inventar-Verwaltung](Inventar) - Produktverwaltung, QR-Codes, Ausleihsystem
+- [Wiki](Wiki) - Internes Wiki-System
+- [Kommentare](Kommentare) - Kommentar-System für verschiedene Module
+- [Einstellungen](Einstellungen) - Benutzer- und Systemeinstellungen
 
 ### 🔧 Weitere Dokumentationen
 
@@ -122,14 +121,14 @@ PDF-Verwaltung und zentrale Sammlung von Anleitungen.
 ### 1. Installation wählen
 
 **Für schnelle Tests ohne Dokumenteneditor:**
-→ [Installation ohne OnlyOffice](Installation.md)
+→ [Installation ohne OnlyOffice](Installation)
 
 **Für Produktionsumgebung mit vollständiger Funktionalität:**
-→ [Installation mit OnlyOffice](Installation-OnlyOffice.md)
+→ [Installation mit OnlyOffice](Installation-OnlyOffice)
 
 ### 2. Konfiguration
 
-Nach der Installation folgen Sie der [Einrichtungsanleitung](Einrichtung.md) für:
+Nach der Installation folgen Sie der [Einrichtungsanleitung](Einrichtung) für:
 - Datenbank-Konfiguration
 - E-Mail-Einstellungen
 - OnlyOffice Setup (falls gewählt)
@@ -138,7 +137,7 @@ Nach der Installation folgen Sie der [Einrichtungsanleitung](Einrichtung.md) fü
 ### 3. Erste Schritte
 
 1. Registrieren Sie sich als erster Benutzer
-2. Aktivieren Sie sich als Admin (siehe [Einrichtung](Einrichtung.md))
+2. Aktivieren Sie sich als Admin (siehe [Einrichtung](Einrichtung))
 3. Erkunden Sie die Module über die Navigation
 
 ## 📖 Dokumentationsstruktur
@@ -168,3 +167,4 @@ Beiträge zu diesem Wiki sind willkommen! Bitte erstellen Sie einen Pull Request
 **Entwickelt mit ❤️ für effiziente Team-Zusammenarbeit**
 
 *Letzte Aktualisierung: NOV 2025*
+
