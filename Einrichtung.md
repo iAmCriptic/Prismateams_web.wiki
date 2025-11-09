@@ -443,8 +443,8 @@ SQLALCHEMY_ENGINE_OPTIONS = {
 
 Nach der Konfiguration:
 
-1. Erkunden Sie die [Modul-Dokumentationen](Module/) für detaillierte Erklärungen
-2. Konfigurieren Sie [Benachrichtigungseinstellungen](Module/Einstellungen.md#benachrichtigungen) für Ihre Benutzer
+1. Erkunden Sie die [Modul-Dokumentationen](Home) für detaillierte Erklärungen
+2. Konfigurieren Sie [Benachrichtigungseinstellungen](Einstellungen.md#benachrichtigungen) für Ihre Benutzer
 3. Laden Sie erste Dateien hoch und testen Sie die Funktionalität
 4. Erstellen Sie erste Termine im Kalender
 5. Testen Sie den Chat mit mehreren Benutzern
