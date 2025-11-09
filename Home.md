@@ -3,7 +3,7 @@
 ###Hinweis
 Das Wiki zum Projekt wurde Komplett durch die KI Cursor erstellt. Da es ein Projekt im Schulrahmen ist, kann nicht sichergestellt werden dass alle Infos komplett stimmen. Wir geben uns Mühe alles auf den Richtigen Stand zu halten und Fehler zu beheben. Tragt gerne über die Diskussion oder Pull reuest zum Projekt bei. Jedes Konstruktive Feedback ist gerne gesehen und hilft der Verbesserung des Projektes. 
 
-![Prismateams Logo] <img width="310" height="310" alt="logo" src="https://github.com/user-attachments/assets/989d0ca4-71bb-4608-b8ad-e6e46bbe4309" />
+![Prismateams Logo] (img width="310" height="310" alt="logo" src="https://github.com/user-attachments/assets/989d0ca4-71bb-4608-b8ad-e6e46bbe4309" /)
 
 
 Willkommen im Prismateams Wiki! Dieses Wiki bietet eine umfassende Dokumentation für das Prismateams Team-Portal.
