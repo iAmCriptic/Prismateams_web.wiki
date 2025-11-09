@@ -9,32 +9,32 @@ Willkommen im Prismateams Wiki! Dieses Wiki bietet eine umfassende Dokumentation
 
 ### 🚀 Schnellstart
 
-- [Installation ohne OnlyOffice](Installation.md) - Schnelle Installation ohne Dokumenteneditor
-- [Installation mit OnlyOffice](Installation-OnlyOffice.md) - Vollständige Installation mit OnlyOffice Document Server
-- [Einrichtung und Konfiguration](Einrichtung.md) - Erste Schritte nach der Installation
+- [Installation ohne OnlyOffice](Installation) - Schnelle Installation ohne Dokumenteneditor
+- [Installation mit OnlyOffice](Installation-OnlyOffice) - Vollständige Installation mit OnlyOffice Document Server
+- [Einrichtung und Konfiguration](Einrichtung) - Erste Schritte nach der Installation
 
 ### 📚 Modul-Dokumentationen
 
-- [Dashboard](Module/Dashboard.md) - Übersicht und Schnellzugriff
-- [Chat-System](Module/Chat.md) - Gruppen-Chats, Direktnachrichten und Push-Benachrichtigungen
-- [Dateiverwaltung](Module/Dateiverwaltung.md) - Cloud-Speicher, OnlyOffice Integration, Versionierung
-- [Kalender](Module/Kalender.md) - Termine, Teilnahme, öffentliche Kalender-Feeds
-- [E-Mail-Client](Module/Email.md) - IMAP/SMTP Integration, E-Mail-Verwaltung
-- [Zugangsdaten](Module/Zugangsdaten.md) - Sichere Passwortverwaltung
-- [Bedienungsanleitungen](Module/Bedienungsanleitungen.md) - PDF-Verwaltung und Dokumentation
-- [Canvas](Module/Canvas.md) - Kreativbereich mit dynamischen Textfeldern
-- [Inventar-Verwaltung](Module/Inventar.md) - Produktverwaltung, QR-Codes, Ausleihsystem
-- [Wiki](Module/Wiki.md) - Internes Wiki-System
-- [Kommentare](Module/Kommentare.md) - Kommentar-System für verschiedene Module
-- [Einstellungen](Module/Einstellungen.md) - Benutzer- und Systemeinstellungen
+- [Dashboard](Module/Dashboard) - Übersicht und Schnellzugriff
+- [Chat-System](Module/Chat) - Gruppen-Chats, Direktnachrichten und Push-Benachrichtigungen
+- [Dateiverwaltung](Module/Dateiverwaltung) - Cloud-Speicher, OnlyOffice Integration, Versionierung
+- [Kalender](Module/Kalender) - Termine, Teilnahme, öffentliche Kalender-Feeds
+- [E-Mail-Client](Module/Email) - IMAP/SMTP Integration, E-Mail-Verwaltung
+- [Zugangsdaten](Module/Zugangsdaten) - Sichere Passwortverwaltung
+- [Bedienungsanleitungen](Module/Bedienungsanleitungen) - PDF-Verwaltung und Dokumentation
+- [Canvas](Module/Canvas) - Kreativbereich mit dynamischen Textfeldern
+- [Inventar-Verwaltung](Module/Inventar) - Produktverwaltung, QR-Codes, Ausleihsystem
+- [Wiki](Module/Wiki) - Internes Wiki-System
+- [Kommentare](Module/Kommentare) - Kommentar-System für verschiedene Module
+- [Einstellungen](Module/Einstellungen) - Benutzer- und Systemeinstellungen
 
 ### 🔧 Weitere Dokumentationen
 
-- [Deployment](Deployment.md) - Produktions-Deployment auf Ubuntu Server
-- [API-Dokumentation](API.md) - RESTful API Referenz
-- [Sicherheit](Sicherheit.md) - Sicherheitsrichtlinien und Best Practices
-- [Troubleshooting](Troubleshooting.md) - Häufige Probleme und Lösungen
-- [Entwicklung](Entwicklung.md) - Entwickler-Dokumentation
+- [Deployment](Deployment) - Produktions-Deployment auf Ubuntu Server
+- [API-Dokumentation](API) - RESTful API Referenz
+- [Sicherheit](Sicherheit) - Sicherheitsrichtlinien und Best Practices
+- [Troubleshooting](Troubleshooting) - Häufige Probleme und Lösungen
+- [Entwicklung](Entwicklung) - Entwickler-Dokumentation
 
 ---
 
@@ -154,10 +154,10 @@ Dieses Wiki ist in mehrere Bereiche unterteilt:
 
 ## 🆘 Hilfe benötigt?
 
-- **Installationsprobleme?** → [Troubleshooting](Troubleshooting.md)
+- **Installationsprobleme?** → [Troubleshooting](Troubleshooting)
 - **Fragen zu einem Modul?** → Siehe entsprechende Modul-Dokumentation
-- **API-Entwicklung?** → [API-Dokumentation](API.md)
-- **Sicherheitsfragen?** → [Sicherheit](Sicherheit.md)
+- **API-Entwicklung?** → [API-Dokumentation](API)
+- **Sicherheitsfragen?** → [Sicherheit](Sicherheit)
 
 ## 📝 Beitragen
 
