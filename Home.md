@@ -1,6 +1,6 @@
 # Prismateams - Team Portal Wiki
 
-###Hinweis
+### Hinweis
 Das Wiki zum Projekt wurde Komplett durch die KI Cursor erstellt. Da es ein Projekt im Schulrahmen ist, kann nicht sichergestellt werden dass alle Infos komplett stimmen. Wir geben uns Mühe alles auf den Richtigen Stand zu halten und Fehler zu beheben. Tragt gerne über die Diskussion oder Pull reuest zum Projekt bei. Jedes Konstruktive Feedback ist gerne gesehen und hilft der Verbesserung des Projektes. 
 
 ![Prismateams Logo](https://github.com/iAmCriptic/Prismateams_web/blob/main/app/static/img/logo.png?raw=true)
