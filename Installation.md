@@ -2,7 +2,7 @@
 
 Diese Anleitung führt Sie Schritt für Schritt durch die Installation von Prismateams **ohne** OnlyOffice Document Server. Diese Variante ist ideal für schnelle Tests oder wenn Sie keine Online-Dokumentenbearbeitung benötigen.
 
-> **Hinweis:** Wenn Sie OnlyOffice Document Server für die Online-Bearbeitung von Dokumenten benötigen, folgen Sie der [Installation mit OnlyOffice](Installation-OnlyOffice.md).
+> **Hinweis:** Wenn Sie OnlyOffice Document Server für die Online-Bearbeitung von Dokumenten benötigen, folgen Sie der [Installation mit OnlyOffice](Installation-OnlyOffice).
 
 ## 📋 Voraussetzungen
 
@@ -416,7 +416,7 @@ Diese Installation **ohne** OnlyOffice bedeutet:
 - ✅ **Weniger Ressourcen**: Geringerer RAM- und Speicherbedarf
 - ✅ **Dateien können weiterhin**: hochgeladen, heruntergeladen, geteilt und in der Vorschau angezeigt werden
 
-**Hinweis:** Sie können OnlyOffice später jederzeit hinzufügen, indem Sie der [Installation mit OnlyOffice](Installation-OnlyOffice.md) folgen.
+**Hinweis:** Sie können OnlyOffice später jederzeit hinzufügen, indem Sie der [Installation mit OnlyOffice](Installation-OnlyOffice) folgen.
 
 ---
 
@@ -470,7 +470,7 @@ sudo supervisorctl restart teamportal
 sudo tail -50 /var/log/teamportal/err.log
 ```
 
-Weitere Hilfe finden Sie im [Troubleshooting](Troubleshooting.md) Bereich.
+Weitere Hilfe finden Sie im [Troubleshooting](Troubleshooting) Bereich.
 
 ---
 
@@ -478,8 +478,8 @@ Weitere Hilfe finden Sie im [Troubleshooting](Troubleshooting.md) Bereich.
 
 Nach erfolgreicher Installation:
 
-1. Lesen Sie die [Einrichtungsanleitung](Einrichtung.md) für die Konfiguration
-2. Erkunden Sie die [Modul-Dokumentationen](Module/) für detaillierte Erklärungen
+1. Lesen Sie die [Einrichtungsanleitung](Einrichtung) für die Konfiguration
+2. Erkunden Sie die [Modul-Dokumentationen](Home) für detaillierte Erklärungen
 3. Konfigurieren Sie [E-Mail-Einstellungen](Einrichtung.md#e-mail-konfiguration) falls benötigt
 4. Aktivieren Sie [Push-Benachrichtigungen](Einrichtung.md#push-benachrichtigungen) für bessere Benachrichtigungen
 
