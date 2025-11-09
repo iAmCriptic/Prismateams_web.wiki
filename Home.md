@@ -29,7 +29,6 @@ Willkommen im Prismateams Wiki! Dieses Wiki bietet eine umfassende Dokumentation
 
 ### 🔧 Weitere Dokumentationen
 
-- [Deployment](Deployment) - Produktions-Deployment auf Ubuntu Server
 - [API-Dokumentation](API) - RESTful API Referenz
 - [Sicherheit](Sicherheit) - Sicherheitsrichtlinien und Best Practices
 - [Troubleshooting](Troubleshooting) - Häufige Probleme und Lösungen
