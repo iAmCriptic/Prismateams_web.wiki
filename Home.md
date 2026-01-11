@@ -1,5 +1,7 @@
 # Prismateams - Team Portal Wiki
 
+## ⚠️⚠️Die Wiki- Dokumentaion ist stark Veraltet, während viele module sich nicht stark verändert haben, sind andere stark erneuert oder nicht mehr Vorhanden. Bei Fragen gerne in den Discussions Stellen oder ausprobieren, vieles wurde Möglichst intuitiv und leicht findbar erstellt 
+
 ### Hinweis
 Das Wiki zum Projekt wurde Komplett durch die KI Cursor erstellt. Da es ein Projekt im Schulrahmen ist, kann nicht sichergestellt werden dass alle Infos komplett stimmen. Wir geben uns Mühe alles auf den Richtigen Stand zu halten und Fehler zu beheben. Tragt gerne über die Diskussion oder Pull reuest zum Projekt bei. Jedes Konstruktive Feedback ist gerne gesehen und hilft der Verbesserung des Projektes. 
 
