@@ -1,148 +1,35 @@
-# Zugangsdaten-Verwaltung
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Die Zugangsdaten-Verwaltung ermöglicht die sichere Speicherung und Verwaltung von Passwörtern und Zugangsdaten mit Verschlüsselung.
+<h1 align="center">Zugangsdaten</h1>
 
-![Zugangsdaten Übersicht](images/credentials-overview.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/modul-Zugangsdaten-7c3aed?style=flat-square" alt="Zugangsdaten">
+  <img src="https://img.shields.io/badge/key-module__credentials-00bcd4?style=flat-square" alt="module_credentials">
+</p>
 
-## 📋 Inhaltsverzeichnis
-
-- [Übersicht](#übersicht)
-- [Zugangsdaten erstellen](#zugangsdaten-erstellen)
-- [Zugangsdaten verwalten](#zugangsdaten-verwalten)
-- [Sicherheit](#sicherheit)
-- [API](#api)
-
----
-
-## Übersicht
-
-Die Zugangsdaten-Verwaltung bietet:
-
-- **Sichere Passwortverwaltung** mit Verschlüsselung (Fernet)
-- **Verschlüsselte Speicherung** sensibler Daten
-- **Kategorisierung** und Organisation von Zugangsdaten
+<p align="center"><a href="Home">Home</a> · <a href="Sicherheit">Sicherheit</a></p>
 
 ---
 
-## Zugangsdaten erstellen
+Verschlüsselte Passwort- und Zugangsdatenverwaltung für das Team.
 
-### Neuen Eintrag erstellen
+## Funktionen
 
-1. Klicken Sie auf "Neue Zugangsdaten"
-2. Füllen Sie die Felder aus:
-   - **Website-URL**: URL der Website
-   - **Website-Name**: Name der Website/Service
-   - **Benutzername**: Ihr Benutzername
-   - **Passwort**: Ihr Passwort (wird verschlüsselt gespeichert)
-   - **Notizen**: Zusätzliche Informationen (optional)
-3. Speichern Sie die Zugangsdaten
+- Einträge mit Benutzername, Passwort, URL, Notizen  
+- Ordnerstruktur und **Favoriten**  
+- Speicherung mit **Fernet** (`CREDENTIAL_ENCRYPTION_KEY`)  
+- Passwort anzeigen / kopieren  
+- Favicon-Erkennung für URLs  
 
-![Zugangsdaten erstellen](images/credentials-create.png)
+## Rechte
 
----
+- Modul: `module_credentials`  
+- **Gäste: kein Zugriff**  
 
-## Zugangsdaten verwalten
-
-### Zugangsdaten anzeigen
-
-- Alle Zugangsdaten werden in einer Liste angezeigt
-- Klicken Sie auf einen Eintrag, um Details zu sehen
-
-### Passwort anzeigen
-
-1. Öffnen Sie einen Eintrag
-2. Klicken Sie auf "Passwort anzeigen"
-3. Das Passwort wird entschlüsselt angezeigt
-
-**Sicherheitshinweis:** Passwörter werden nur bei Bedarf entschlüsselt.
-
-### Zugangsdaten bearbeiten
-
-1. Öffnen Sie einen Eintrag
-2. Klicken Sie auf "Bearbeiten"
-3. Nehmen Sie Änderungen vor
-4. Speichern Sie die Änderungen
-
-### Zugangsdaten löschen
-
-1. Öffnen Sie einen Eintrag
-2. Klicken Sie auf "Löschen"
-3. Bestätigen Sie die Löschung
+Ohne gültigen Encryption-Key in `.env` funktioniert das Modul nicht zuverlässig – Key nicht wechseln, sonst sind alte Einträge nicht mehr lesbar.
 
 ---
 
-## Sicherheit
-
-### Verschlüsselung
-
-- **Fernet-Verschlüsselung**: Symmetrische Verschlüsselung für Passwörter
-- **Schlüssel-Management**: Verschlüsselungsschlüssel wird sicher verwaltet
-- **Keine Klartext-Speicherung**: Passwörter werden niemals im Klartext gespeichert
-
-### Best Practices
-
-- **Starke Passwörter**: Verwenden Sie starke, eindeutige Passwörter
-- **Regelmäßige Updates**: Aktualisieren Sie Passwörter regelmäßig
-- **Zwei-Faktor-Authentifizierung**: Aktivieren Sie 2FA wo möglich
-
----
-
-## API
-
-### Zugangsdaten abrufen
-
-```http
-GET /api/credentials?limit=50&offset=0
-```
-
-**Response:**
-```json
-{
-  "items": [
-    {
-      "id": 7,
-      "website_url": "https://example.com",
-      "website_name": "Example",
-      "username": "user",
-      "notes": "Notizen",
-      "created_at": "2025-01-22T10:00:00"
-    }
-  ],
-  "total": 1,
-  "limit": 50,
-  "offset": 0
-}
-```
-
-### Passwort anzeigen
-
-```http
-GET /api/credentials/{credential_id}/password
-```
-
-**Response:**
-```json
-{
-  "password": "entschlüsseltes_passwort"
-}
-```
-
----
-
-## Häufige Fragen
-
-**F: Wie sicher ist die Verschlüsselung?**
-A: Die Verschlüsselung verwendet Fernet, einen modernen Verschlüsselungsstandard.
-
-**F: Kann ich Zugangsdaten exportieren?**
-A: Diese Funktion könnte in zukünftigen Versionen verfügbar sein.
-
-**F: Wer kann meine Zugangsdaten sehen?**
-A: Nur Sie können Ihre eigenen Zugangsdaten sehen und verwalten.
-
----
-
-**Weitere Informationen:**
-- [Sicherheit](Sicherheit)
-- [Einstellungen](Einstellungen)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

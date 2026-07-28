@@ -1,113 +1,41 @@
-# Wiki
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Das interne Wiki-System ermöglicht die Erstellung und Verwaltung von Wiki-Seiten für Dokumentation und Wissensmanagement.
+<h1 align="center">Wiki (In-App)</h1>
 
-![Wiki Übersicht](images/wiki-overview.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/modul-Wiki-7c3aed?style=flat-square" alt="Wiki">
+  <img src="https://img.shields.io/badge/key-module__wiki-00bcd4?style=flat-square" alt="module_wiki">
+</p>
 
-## 📋 Inhaltsverzeichnis
-
-- [Übersicht](#übersicht)
-- [Wiki-Seiten erstellen](#wiki-seiten-erstellen)
-- [Wiki-Seiten bearbeiten](#wiki-seiten-bearbeiten)
-- [Kategorien und Tags](#kategorien-und-tags)
-- [Versionierung](#versionierung)
-
----
-
-## Übersicht
-
-Das Wiki-System bietet:
-
-- **Wiki-Seiten** erstellen und bearbeiten
-- **Markdown-Unterstützung** für Formatierung
-- **Kategorien und Tags** für Organisation
-- **Versionierung** von Seiten
-- **Suche** nach Inhalten
+<p align="center"><a href="Home">Home</a></p>
 
 ---
 
-## Wiki-Seiten erstellen
+Internes Team-Wiki mit Markdown – nicht zu verwechseln mit diesem GitHub-Wiki.
 
-### Neue Seite erstellen
+## Funktionen
 
-1. Klicken Sie auf "Neue Seite"
-2. Geben Sie einen Titel ein
-3. Wählen Sie eine Kategorie (optional)
-4. Fügen Sie Tags hinzu (optional)
-5. Schreiben Sie den Inhalt in Markdown
-6. Speichern Sie die Seite
+- Seiten erstellen / bearbeiten (Markdown)  
+- Slugs, Kategorien, Tags, Suche  
+- **Versionierung** / Historie  
+- Favoriten  
+- **Kommentare** mit Mentions (gemeinsames Kommentar-System wie bei Dateien)  
 
-![Wiki-Seite erstellen](images/wiki-create.png)
+## Routen
 
-### Markdown-Formatierung
+| Pfad | Beschreibung |
+|------|--------------|
+| `/wiki/` | Start |
+| `/wiki/view/<slug>` | Seite |
+| `/wiki/create` · `/wiki/edit/<slug>` | Bearbeiten |
+| `/wiki/history/<slug>` | Versionen |
 
-Das Wiki unterstützt Markdown:
+## Rechte
 
-- **Überschriften**: `# Überschrift`
-- **Fettdruck**: `**fett**`
-- **Kursivschrift**: `*kursiv*`
-- **Listen**: `- Punkt`
-- **Links**: `[Text](URL)`
-- **Code**: `` `Code` ``
-
----
-
-## Wiki-Seiten bearbeiten
-
-### Seite bearbeiten
-
-1. Öffnen Sie eine Wiki-Seite
-2. Klicken Sie auf "Bearbeiten"
-3. Nehmen Sie Änderungen vor
-4. Speichern Sie die Änderungen
-
-**Hinweis:** Änderungen werden als neue Version gespeichert.
+Modul: `module_wiki`.
 
 ---
 
-## Kategorien und Tags
-
-### Kategorien
-
-- Organisieren Sie Seiten in Kategorien
-- Erstellen Sie neue Kategorien bei Bedarf
-- Filtern Sie Seiten nach Kategorien
-
-### Tags
-
-- Fügen Sie Tags zu Seiten hinzu
-- Tags ermöglichen flexible Organisation
-- Durchsuchen Sie Seiten nach Tags
-
----
-
-## Versionierung
-
-### Versionen anzeigen
-
-1. Öffnen Sie eine Wiki-Seite
-2. Klicken Sie auf "Versionen"
-3. Alle Versionen werden angezeigt
-
-### Version wiederherstellen
-
-1. Wählen Sie eine ältere Version aus
-2. Klicken Sie auf "Wiederherstellen"
-3. Die Seite wird auf diese Version zurückgesetzt
-
----
-
-## Häufige Fragen
-
-**F: Kann ich Bilder in Wiki-Seiten einfügen?**
-A: Ja, Sie können Bilder über Markdown-Links einfügen.
-
-**F: Wer kann Wiki-Seiten bearbeiten?**
-A: Alle Benutzer können Wiki-Seiten erstellen und bearbeiten.
-
----
-
-**Weitere Informationen:**
-- [Dateiverwaltung](Dateiverwaltung)
-- [Dashboard](Dashboard)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

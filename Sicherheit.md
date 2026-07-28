@@ -1,121 +1,58 @@
-# Sicherheit
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Sicherheitsrichtlinien und Best Practices für Prismateams.
+<h1 align="center">Sicherheit</h1>
 
-## 📋 Inhaltsverzeichnis
+<p align="center">
+  <img src="https://img.shields.io/badge/security-2FA%20%7C%20Argon2%20%7C%20Fernet-7c3aed?style=flat-square" alt="Security">
+  <img src="https://img.shields.io/badge/version-3.0.1-00bcd4?style=flat-square" alt="3.0.1">
+</p>
 
-- [Übersicht](#übersicht)
-- [Implementierte Sicherheitsmaßnahmen](#implementierte-sicherheitsmaßnahmen)
-- [Best Practices](#best-practices)
-- [Checkliste](#checkliste)
-
----
-
-## Übersicht
-
-Prismateams implementiert verschiedene Sicherheitsmaßnahmen zum Schutz Ihrer Daten und Benutzer.
+<p align="center"><a href="Home">Home</a> · <a href="Einstellungen">Einstellungen</a> · <a href="API">API</a></p>
 
 ---
 
-## Implementierte Sicherheitsmaßnahmen
+## Authentifizierung & Sessions
 
-### Passwort-Hashing
+- Passwort-Hashing: **Argon2**  
+- Optionale **2FA (TOTP)** unter Einstellungen → Sicherheit  
+- Session-Cookies; in Produktion hinter HTTPS `SESSION_COOKIE_SECURE=True`  
+- API-Login mit Rate-Limit und optionalem Account-Lock (`423`)  
+- **Session-Tracking** / Bot-Schutz (reCAPTCHA / Turnstile je nach Konfiguration)  
 
-- **Argon2**: Moderner Hashing-Algorithmus für Passwörter
-- **Salting**: Automatisches Salting für zusätzliche Sicherheit
+## Verschlüsselung
 
-### Verschlüsselung
+| Key | Zweck |
+|-----|--------|
+| `SECRET_KEY` | Sessions / Signierung |
+| `CREDENTIAL_ENCRYPTION_KEY` | Zugangsdaten |
+| `MUSIC_ENCRYPTION_KEY` | Musik-OAuth |
+| `TOTP_ENCRYPTION_KEY` | 2FA-Secrets |
+| `VAPID_*` | Web Push |
 
-- **Fernet**: Symmetrische Verschlüsselung für Zugangsdaten
-- **Sichere Schlüsselverwaltung**: Verschlüsselungsschlüssel werden sicher verwaltet
+Keys nie committen; bei Wechsel von Fernet-Keys sind bestehende Ciphertexte unlesbar.
 
-### CSRF-Schutz
+## Rechte
 
-- **Flask-WTF**: CSRF-Token für alle Formulare
-- **Automatische Validierung**: CSRF-Schutz ist standardmäßig aktiviert
+- Admin vs. User vs. Gast  
+- Modulrechte (`UserModuleRole`)  
+- E-Mail Lese-/Senderechte  
+- Öffentliche Shares nur mit bewussten Token-Links  
 
-### XSS-Schutz
+## Betrieb
 
-- **Jinja2 Auto-Escaping**: Automatisches Escaping von Benutzereingaben
-- **Content Security Policy**: CSP-Header (falls konfiguriert)
+- HTTPS (Let's Encrypt)  
+- Starke DB- und Admin-Passwörter  
+- Regelmäßige Backups  
+- Redis für Rate-Limits bei Multi-Worker  
+- OnlyOffice JWT-Secret geheim halten  
+- Media-Downloader / Cookies-Dateien mit restriktiven Rechten (`chmod 600`)  
 
-### SQL-Injection-Schutz
+## Disclaimer
 
-- **SQLAlchemy ORM**: Verhindert SQL-Injection durch Parameterisierung
-- **Keine rohen SQL-Queries**: Alle Datenbankzugriffe über ORM
-
-### Rollenbasierte Zugriffskontrolle
-
-- **User/Admin-Rollen**: Granulare Berechtigungen
-- **Modul-basierte Berechtigungen**: Module können pro Benutzer aktiviert/deaktiviert werden
-
-### Session-Sicherheit
-
-- **Sichere Cookies**: HttpOnly, Secure, SameSite Flags
-- **Session-Timeout**: Automatische Abmeldung nach Inaktivität
-
----
-
-## Best Practices
-
-### SECRET_KEY
-
-- **Starken Schlüssel verwenden**: Mindestens 32 Zeichen
-- **Niemals teilen**: SECRET_KEY niemals öffentlich machen
-- **Regelmäßig rotieren**: Schlüssel regelmäßig ändern
-
-### Datenbank-Passwort
-
-- **Starkes Passwort**: Mindestens 16 Zeichen, gemischt
-- **Eindeutiges Passwort**: Nicht für andere Services wiederverwenden
-
-### HTTPS
-
-- **Immer HTTPS verwenden**: Besonders in Produktion
-- **SSL-Zertifikat**: Let's Encrypt für kostenlose Zertifikate
-
-### OnlyOffice JWT
-
-- **JWT aktivieren**: Für Produktionsumgebungen empfohlen
-- **Sicherer Secret Key**: Starker JWT-Secret verwenden
-
-### Firewall
-
-- **Nur notwendige Ports öffnen**: SSH, HTTP, HTTPS
-- **Fail2Ban**: Schutz vor Brute-Force-Angriffen
-
-### Backups
-
-- **Regelmäßige Backups**: Täglich oder wöchentlich
-- **Externe Speicherung**: Backups außerhalb des Servers speichern
-- **Backup-Tests**: Regelmäßig Backups testen
+Schulprojekt: keine Garantie für Fehlerfreiheit oder Absicherung gegen gezielte Angriffe. Vor produktivem Einsatz mit echten Daten: Review, Updates, Härtung.
 
 ---
 
-## Checkliste
-
-### Installation
-
-- [ ] Starken SECRET_KEY gesetzt
-- [ ] Datenbank-Passwort ist sicher
-- [ ] HTTPS ist aktiviert
-- [ ] Firewall ist konfiguriert
-- [ ] OnlyOffice JWT ist aktiviert (falls verwendet)
-- [ ] Regelmäßige Backups sind eingerichtet
-- [ ] System-Updates sind aktuell
-- [ ] Nur notwendige Services laufen
-
-### Wartung
-
-- [ ] Regelmäßige Sicherheits-Updates
-- [ ] Logs überprüfen
-- [ ] Backups testen
-- [ ] Passwörter rotieren
-- [ ] Benutzerzugriffe überprüfen
-
----
-
-**Weitere Informationen:**
-- [Einrichtung](Einrichtung)
-- [Troubleshooting](Troubleshooting)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

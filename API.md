@@ -1,157 +1,95 @@
-# API-Dokumentation
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Vollständige API-Referenz für Prismateams. Die API ist unter `/api/` verfügbar und unterstützt JSON-Responses.
+<h1 align="center">API</h1>
 
-## 📋 Inhaltsverzeichnis
+<p align="center">
+  <img src="https://img.shields.io/badge/API-%2Fapi%2F-7c3aed?style=flat-square" alt="API">
+  <img src="https://img.shields.io/badge/version-3.0.1-00bcd4?style=flat-square" alt="3.0.1">
+</p>
 
-- [Überblick](#überblick)
-- [Authentifizierung](#authentifizierung)
-- [Endpunkte](#endpunkte)
-- [Fehlerbehandlung](#fehlerbehandlung)
-- [Beispiele](#beispiele)
-
----
-
-## Überblick
-
-**Base URL:** `http://localhost:5000/api/`
-
-**Authentifizierung:** Alle API-Endpunkte erfordern eine aktive Benutzer-Session (Login erforderlich).
-
-**Format:** JSON
+<p align="center"><a href="Home">Home</a> · <a href="Entwicklung">Entwicklung</a> · <a href="Sicherheit">Sicherheit</a></p>
 
 ---
+
+REST-API für Apps und Integrationen. Basis: **`/api/`**.
+
+**Auth:** Session-Cookie **oder** `Authorization: Bearer <token>`.
+
+Live-Liste (eingeloggt): `GET /api/endpoints`
+
+Ausführlich im Repo: `docs/API_Übersicht.md`, `docs/API_AUTH.md`.
 
 ## Authentifizierung
 
-### Login
+| Methode | Verwendung |
+|---------|------------|
+| Session | Browser nach Web-Login |
+| Bearer-Token | Apps / Skripte (`return_token: true` beim Login) |
 
-```http
-POST /api/auth/login
-Content-Type: application/json
+### `POST /api/auth/login`
 
+```json
 {
   "email": "user@example.com",
-  "password": "password123",
-  "remember": true
+  "password": "…",
+  "totp_code": "123456",
+  "remember": true,
+  "return_token": true
 }
 ```
 
-**Response:**
-```json
-{
-  "success": true,
-  "user": {
-    "id": 1,
-    "email": "user@example.com",
-    "full_name": "Max Mustermann",
-    "is_admin": false
-  }
-}
-```
+- Rate-Limit: ca. 5 Versuche / 15 Minuten  
+- Bei aktivierter 2FA: zuerst `requires_2fa: true`, dann Login mit `totp_code`  
+- Gäste: Adresse wie `name@gast.system.local`  
 
----
+Weitere Auth-Routen: `/api/auth/logout`, `/api/auth/verify-token`.
 
-## Endpunkte
+## Wichtige Endpunkt-Gruppen
 
-### Benutzer
+| Bereich | Beispiele |
+|---------|-----------|
+| Meta / User | `/api/users/me`, `/api/modules/active`, `/api/appearance/me` |
+| Dashboard | `/api/dashboard/stats`, `/api/email/unread-count` |
+| Chat | `/api/chats`, Messages, Pin, Poll, Calendar-RSVP |
+| Kalender | `/api/events`, Upcoming-Count |
+| Dateien | `/api/files`, `/api/folders`, Share, Dropbox |
+| Notifications | Pending, Mark-read, Settings |
+| Push | VAPID-Key, Subscribe, Test |
 
-#### Alle Benutzer abrufen
+Viele Module (Inventar, Wiki, Booking, Assessment, Musik, …) nutzen zusätzlich eigene Blueprint-Pfade.
 
-```http
-GET /api/users
-```
+## WebSocket
 
-#### Einzelnen Benutzer abrufen
+Echtzeit: `/socket.io/`. Multi-Worker → Redis.
 
-```http
-GET /api/users/{user_id}
-```
-
-### Chats
-
-#### Alle Chats abrufen
-
-```http
-GET /api/chats
-```
-
-#### Nachrichten abrufen
-
-```http
-GET /api/chats/{chat_id}/messages
-```
-
-### Kalender
-
-#### Alle Termine abrufen
-
-```http
-GET /api/events
-```
-
-#### Termin erstellen
-
-```http
-POST /api/events
-```
-
-### Dateien
-
-#### Dateien abrufen
-
-```http
-GET /api/files?folder_id={folder_id}
-```
-
-#### Datei hochladen
-
-```http
-POST /api/files
-Content-Type: multipart/form-data
-
-file=@dokument.pdf&folder_id=1
-```
-
-### Dashboard
-
-#### Statistiken abrufen
-
-```http
-GET /api/dashboard/stats
-```
-
----
-
-## Fehlerbehandlung
-
-### HTTP Status Codes
-
-- `200 OK`: Erfolgreiche Anfrage
-- `400 Bad Request`: Ungültige Anfrage
-- `401 Unauthorized`: Nicht authentifiziert
-- `403 Forbidden`: Keine Berechtigung
-- `404 Not Found`: Ressource nicht gefunden
-- `500 Internal Server Error`: Server-Fehler
-
-### Fehler-Response Format
+## Fehlerformat
 
 ```json
-{
-  "error": "Fehlermeldung",
-  "success": false
-}
+{ "success": false, "error": "…" }
+```
+
+| Status | Bedeutung |
+|--------|-----------|
+| 400 | Ungültige Anfrage |
+| 401 | Nicht authentifiziert |
+| 403 | Keine Berechtigung |
+| 404 | Nicht gefunden |
+| 423 | Temporär gesperrt |
+| 429 | Rate-Limit |
+
+## Quickstart
+
+```bash
+curl -s -X POST https://portal.example.com/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","password":"…","return_token":true}'
+
+curl -s https://portal.example.com/api/users/me \
+  -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
 ---
 
-## Beispiele
-
-Siehe [API-Dokumentation](docs/API_Übersicht) für vollständige Beispiele und Details.
-
----
-
-**Weitere Informationen:**
-- [Entwicklung](Entwicklung)
-- [Sicherheit](Sicherheit)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

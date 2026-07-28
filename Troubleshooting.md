@@ -1,241 +1,60 @@
-# Troubleshooting
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Lösungen für häufige Probleme bei der Installation und Verwendung von Prismateams.
+<h1 align="center">Troubleshooting</h1>
 
-## 📋 Inhaltsverzeichnis
+<p align="center">
+  <img src="https://img.shields.io/badge/help-Troubleshooting-7c3aed?style=flat-square" alt="Troubleshooting">
+  <img src="https://img.shields.io/badge/version-3.0.1-00bcd4?style=flat-square" alt="3.0.1">
+</p>
 
-- [Installation](#installation)
-- [Datenbank](#datenbank)
-- [E-Mail](#e-mail)
-- [OnlyOffice](#onlyoffice)
-- [Uploads](#uploads)
-- [Push-Benachrichtigungen](#push-benachrichtigungen)
-- [Performance](#performance)
+<p align="center"><a href="Home">Home</a> · <a href="Deployment">Deployment</a> · <a href="Q&A">Q&A</a></p>
 
 ---
 
-## Installation
+Ausführlich auch: `docs/ERROR_HANDLING.md`, `docs/WARTUNG.md`.
 
-### Anwendung startet nicht
+## Logs
 
-**Problem:** Die Anwendung startet nicht oder zeigt Fehler.
-
-**Lösung:**
 ```bash
-# Logs prüfen
-sudo supervisorctl tail teamportal stderr
-
-# Manuell starten zum Testen
-cd /var/www/teamportal
-sudo -u www-data ./venv/bin/python app.py
+sudo journalctl -u teamportal -n 100 -f
+sudo tail -f /var/log/nginx/error.log
+# optional
+sudo docker logs -f onlyoffice-documentserver
 ```
 
-### Dependencies fehlen
+## Häufige Probleme
 
-**Problem:** Fehler beim Import von Modulen.
+| Symptom | Typische Ursache / Fix |
+|---------|-------------------------|
+| Setup/Login speichert Session nicht | `SESSION_COOKIE_SECURE=True` ohne HTTPS → auf `False` oder TLS aktivieren |
+| Socket.IO nur sporadisch | Mehrere Worker ohne Redis → `REDIS_ENABLED=True` |
+| Push kommt nicht | VAPID-Keys, HTTPS, Browser-Permission, `/api/push/test` |
+| Zugangsdaten nicht lesbar | Falscher/gewechselter `CREDENTIAL_ENCRYPTION_KEY` |
+| OnlyOffice lädt nicht | JWT-Mismatch, Nginx-Proxy, `ONLYOFFICE_*` URLs |
+| E-Mail-Sync leer | IMAP-Platzhalter in `.env`, Rechte, Leader-Lock |
+| 429 / Login gesperrt | Rate-Limit / Brute-Force-Schutz abwarten |
+| Modul fehlt in Nav | Modul global aus oder keine Modulrolle |
+| Upload zu groß | Nginx `client_max_body_size`, Datei-Limits in Admin |
+| Media Downloader failt | FFmpeg, yt-dlp, Cookies, Speicherplatz |
 
-**Lösung:**
+## Service neu starten
+
 ```bash
-cd /var/www/teamportal
-sudo ./venv/bin/pip install -r requirements.txt
+sudo systemctl restart teamportal
+sudo systemctl status teamportal
 ```
 
----
+## Nach Update
 
-## Datenbank
+1. Backup prüfen  
+2. `pip install -r requirements.txt`  
+3. Migrationen aus `migrations/` falls von älterer Version  
+4. Restart  
 
-### Datenbankverbindung schlägt fehl
-
-**Problem:** Die Anwendung kann nicht auf die Datenbank zugreifen.
-
-**Lösung:**
-```bash
-# MariaDB-Status prüfen
-sudo systemctl status mariadb
-
-# Verbindung testen
-mysql -u teamportal -p teamportal
-
-# Prüfe die .env-Datei
-sudo cat /var/www/teamportal/.env | grep DATABASE_URI
-```
-
-### Tabellen werden nicht erstellt
-
-**Problem:** Datenbank-Tabellen werden nicht automatisch erstellt.
-
-**Lösung:**
-```bash
-cd /var/www/teamportal
-sudo -u www-data ./venv/bin/python scripts/init_database.py
-```
+Hilfe: [GitHub Issues](https://github.com/iAmCriptic/Prismateams_web/issues).
 
 ---
 
-## E-Mail
-
-### E-Mails werden nicht gesendet
-
-**Problem:** E-Mails werden nicht versendet.
-
-**Lösung:**
-- Überprüfen Sie SMTP-Einstellungen in `.env`
-- Testen Sie die Verbindung mit einem E-Mail-Test-Tool
-- Prüfen Sie Firewall-Einstellungen für Port 587/465
-- Für Gmail: Verwenden Sie ein App-Passwort statt des normalen Passworts
-
-### IMAP-Verbindung schlägt fehl
-
-**Problem:** E-Mails können nicht abgerufen werden.
-
-**Lösung:**
-- Überprüfen Sie IMAP-Einstellungen in `.env`
-- Stellen Sie sicher, dass IMAP in Ihrem E-Mail-Konto aktiviert ist
-- Prüfen Sie Firewall-Einstellungen für Port 993
-
----
-
-## OnlyOffice
-
-### OnlyOffice funktioniert nicht
-
-**Problem:** OnlyOffice öffnet Dokumente nicht oder zeigt Fehler.
-
-**Lösung:**
-```bash
-# Prüfen ob OnlyOffice läuft
-sudo docker ps  # Docker
-sudo systemctl status ds-docservice  # DEB
-
-# Prüfen Sie die Nginx-Konfiguration für /onlyoffice
-sudo nginx -t
-
-# Stellen Sie sicher, dass ONLYOFFICE_SECRET_KEY mit OnlyOffice JWT-Secret übereinstimmt
-sudo cat /var/www/teamportal/.env | grep ONLYOFFICE_SECRET_KEY
-
-# Prüfen Sie die OnlyOffice-Logs
-sudo docker logs -f $(sudo docker ps -q --filter ancestor=onlyoffice/documentserver)
-```
-
-### JWT-Fehler
-
-**Problem:** OnlyOffice zeigt JWT-Fehler.
-
-**Lösung:**
-- Stellen Sie sicher, dass `ONLYOFFICE_SECRET_KEY` in `.env` mit dem OnlyOffice JWT-Secret übereinstimmt
-- Bei Docker: Der `JWT_SECRET` beim Start muss identisch sein
-- Prüfen Sie die OnlyOffice-Logs auf JWT-Fehler
-
----
-
-## Uploads
-
-### Upload schlägt fehl
-
-**Problem:** Datei-Uploads funktionieren nicht.
-
-**Lösung:**
-```bash
-# Berechtigungen prüfen
-ls -la /var/www/teamportal/uploads
-
-# Berechtigungen korrigieren
-sudo chown -R www-data:www-data /var/www/teamportal/uploads
-sudo chmod -R 775 /var/www/teamportal/uploads
-```
-
-### Dateigröße zu groß
-
-**Problem:** Upload schlägt bei großen Dateien fehl.
-
-**Lösung:**
-- Überprüfen Sie `MAX_CONTENT_LENGTH` in `.env`
-- Überprüfen Sie Nginx `client_max_body_size`
-- Überprüfen Sie PHP `upload_max_filesize` (falls verwendet)
-
----
-
-## Push-Benachrichtigungen
-
-### Push-Benachrichtigungen funktionieren nicht
-
-**Problem:** Push-Benachrichtigungen werden nicht empfangen.
-
-**Lösung:**
-- Überprüfen Sie, ob VAPID Keys in `.env` gesetzt sind
-- Generieren Sie neue Keys mit `python scripts/generate_vapid_keys.py`
-- Stellen Sie sicher, dass HTTPS verwendet wird (Push funktioniert nicht über HTTP)
-- Prüfen Sie die Browser-Konsole auf Fehler
-- Überprüfen Sie die Service Worker-Registrierung
-
----
-
-## Performance
-
-### Langsame Ladezeiten
-
-**Problem:** Die Anwendung lädt langsam.
-
-**Lösung:**
-- Erhöhen Sie die Anzahl der Gunicorn-Worker
-- Aktivieren Sie Nginx-Caching für statische Dateien
-- Überprüfen Sie die Datenbank-Indizes
-- Optimieren Sie die Datenbank-Abfragen
-
-### Hohe CPU-Auslastung
-
-**Problem:** Hohe CPU-Auslastung.
-
-**Lösung:**
-- Reduzieren Sie die Anzahl der Gunicorn-Worker
-- Überprüfen Sie Hintergrund-Tasks
-- Optimieren Sie Datenbank-Abfragen
-
----
-
-## Nginx
-
-### 502 Bad Gateway
-
-**Problem:** Nginx zeigt 502 Bad Gateway Fehler.
-
-**Lösung:**
-```bash
-# Prüfen ob Gunicorn läuft
-sudo supervisorctl status teamportal
-
-# Überprüfen Sie die Logs
-sudo tail -50 /var/log/teamportal/err.log
-
-# Starten Sie Gunicorn neu
-sudo supervisorctl restart teamportal
-```
-
-### Static Files werden nicht geladen
-
-**Problem:** CSS/JS-Dateien werden nicht geladen.
-
-**Lösung:**
-- Überprüfen Sie die Nginx-Konfiguration für `/static`
-- Stellen Sie sicher, dass der Pfad korrekt ist: `/var/www/teamportal/app/static`
-- Prüfen Sie die Berechtigungen: `sudo chmod -R 755 app/static`
-
----
-
-## Weitere Hilfe
-
-Bei weiteren Problemen:
-
-1. Prüfen Sie die Logs (siehe oben)
-2. Überprüfen Sie die Konfiguration
-3. Stellen Sie sicher, dass alle Services laufen
-4. Prüfen Sie die Netzwerkverbindungen
-5. Öffnen Sie ein Issue auf GitHub
-
----
-
-**Weitere Informationen:**
-- [Installation](Installation)
-- [Einrichtung](Einrichtung)
-- [Sicherheit](Sicherheit)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

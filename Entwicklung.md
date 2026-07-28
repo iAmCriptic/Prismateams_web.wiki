@@ -1,13 +1,15 @@
-# Entwicklung
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Entwickler-Dokumentation für Prismateams.
+<h1 align="center">Entwicklung</h1>
 
-## 📋 Inhaltsverzeichnis
+<p align="center">
+  <img src="https://img.shields.io/badge/dev-Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/version-3.0.1-7c3aed?style=flat-square" alt="3.0.1">
+</p>
 
-- [Projektstruktur](#projektstruktur)
-- [Entwicklungsumgebung](#entwicklungsumgebung)
-- [Code-Struktur](#code-struktur)
-- [Erweiterungen](#erweiterungen)
+<p align="center"><a href="Home">Home</a> · <a href="API">API</a> · <a href="Installation">Installation</a></p>
 
 ---
 
@@ -16,100 +18,43 @@ Entwickler-Dokumentation für Prismateams.
 ```
 Prismateams_web/
 ├── app/
-│   ├── __init__.py              # Flask App Factory
-│   ├── models/                   # Datenbank-Modelle
-│   ├── blueprints/               # Flask Blueprints (Module)
-│   ├── templates/                # Jinja2 Templates
-│   ├── static/                   # Statische Dateien
-│   ├── tasks/                     # Hintergrund-Tasks
-│   └── utils/                     # Hilfsfunktionen
-├── docs/                          # Dokumentation
-├── migrations/                    # Datenbank-Migrationen
-├── scripts/                       # Hilfsskripte
-├── uploads/                       # Upload-Verzeichnis
-├── app.py                         # Einstiegspunkt (Entwicklung)
-├── wsgi.py                        # WSGI-Einstiegspunkt (Produktion)
-├── config.py                      # Konfiguration
-└── requirements.txt               # Python Dependencies
+│   ├── blueprints/       # Module + api_modules + assessment
+│   ├── models/
+│   ├── services/
+│   ├── static/           # CSS, JS, logo
+│   ├── templates/
+│   ├── tasks/
+│   └── utils/
+├── docs/                 # Install, API, Wartung, env.example
+├── migrations/
+├── scripts/              # install_ubuntu.sh, Key-Generatoren
+├── app.py                # Dev
+├── wsgi.py               # Produktion
+├── config.py
+└── requirements.txt
 ```
 
----
+## Lokal starten
 
-## Entwicklungsumgebung
+Siehe [Installation](Installation) – Dev-Abschnitt. `.env` aus `docs/env.example`.
 
-### Setup
+## Konventionen
 
-1. Repository klonen
-2. Virtual Environment erstellen
-3. Dependencies installieren
-4. `.env` konfigurieren
-5. Datenbank initialisieren
+- Feature-Module als Flask-Blueprints unter `app/blueprints/`  
+- Modulzugriff: `@check_module_access('module_…')` bzw. `has_module_access`  
+- Zentrale REST-API unter `app/blueprints/api_modules/`  
+- i18n über `app/utils/i18n.py`  
+- Version: `ABOUT_RELEASE_VERSION` in `config.py` (`v3.0.1`)  
 
-Siehe [Installation](Installation) für Details.
+## Beitragen
 
-### Entwicklungsserver starten
+1. Issue oder Diskussion öffnen  
+2. Branch / Fork, Änderungen testen  
+3. Pull Request gegen `main`  
+4. Keine Secrets (`.env`, Keys) committen  
 
-```bash
-python app.py
-```
-
-Die Anwendung läuft auf `http://localhost:5000`
-
----
-
-## Code-Struktur
-
-### Blueprints
-
-Module sind als Flask Blueprints organisiert:
-
-- `auth.py` - Authentifizierung
-- `dashboard.py` - Dashboard
-- `chat.py` - Chat-System
-- `files.py` - Dateiverwaltung
-- `calendar.py` - Kalender
-- `email.py` - E-Mail-Client
-- `credentials.py` - Zugangsdaten
-- `manuals.py` - Bedienungsanleitungen
-- `canvas.py` - Canvas
-- `inventory.py` - Inventar
-- `settings.py` - Einstellungen
-- `api.py` - REST API
-
-### Models
-
-Datenbank-Modelle befinden sich in `app/models/`:
-
-- `user.py` - Benutzer
-- `chat.py` - Chat-System
-- `file.py` - Dateien
-- `calendar.py` - Kalender
-- `email.py` - E-Mails
-- `credential.py` - Zugangsdaten
-- `inventory.py` - Inventar
-- etc.
+Lizenz: **Non-Commercial Share-Alike** – siehe `LICENSE` im Repo.
 
 ---
 
-## Erweiterungen
-
-### Neues Modul hinzufügen
-
-1. Erstellen Sie einen neuen Blueprint in `app/blueprints/`
-2. Erstellen Sie Models in `app/models/`
-3. Erstellen Sie Templates in `app/templates/`
-4. Registrieren Sie den Blueprint in `app/__init__.py`
-5. Fügen Sie Modul-Einstellungen hinzu
-
-### API-Endpunkt hinzufügen
-
-1. Fügen Sie Route in `app/blueprints/api.py` hinzu
-2. Implementieren Sie Logik
-3. Dokumentieren Sie den Endpunkt
-
----
-
-**Weitere Informationen:**
-- [API-Dokumentation](API)
-- [Installation](Installation)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

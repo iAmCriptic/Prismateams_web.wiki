@@ -1,141 +1,49 @@
-# Inventar-Verwaltung
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Das Inventar-Modul ermöglicht die Verwaltung von Produkten mit QR-Codes, Ausleihsystem und Transaktionsverfolgung.
+<h1 align="center">Inventar</h1>
 
-![Inventar Übersicht](images/inventory-overview.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/modul-Inventar-7c3aed?style=flat-square" alt="Inventar">
+  <img src="https://img.shields.io/badge/key-module__inventory-00bcd4?style=flat-square" alt="module_inventory">
+</p>
 
-## 📋 Inhaltsverzeichnis
-
-- [Übersicht](#übersicht)
-- [Produkte verwalten](#produkte-verwalten)
-- [QR-Codes](#qr-codes)
-- [Ausleihsystem](#ausleihsystem)
-- [Inventurlisten](#inventurlisten)
-- [API](#api)
+<p align="center"><a href="Home">Home</a> · <a href="Veranstaltungen">Veranstaltungen</a></p>
 
 ---
 
-## Übersicht
+Lagerverwaltung mit Produkten, QR-Codes, Checkout und Inventur.
 
-Das Inventar-Modul bietet:
+## Funktionen
 
-- **Produktverwaltung** mit Kategorien und Ordnern
-- **QR-Code-Generierung** für Produkte
-- **Ausleihsystem** mit Transaktionsverfolgung
-- **Inventurlisten** und PDF-Export
-- **Produktbilder** und Metadaten
-- **Statusverwaltung** (verfügbar, ausgeliehen, fehlend)
-- **Scanner-Funktion** für QR-Codes
+- Produkte, Ordner, Kategorien, Sets  
+- Erweiterte Produktfelder, Dokumente, Favoriten  
+- **QR-Codes** drucken / scannen  
+- **Checkout / Ausleihe** inkl. Borrow-Scanner  
+- Verknüpfung mit **Veranstaltung + Termin**  
+- Inventur-Tool, Statistiken  
+- Öffentliche Produktseite möglich  
 
----
+## Routen (Auswahl)
 
-## Produkte verwalten
+| Pfad | Beschreibung |
+|------|--------------|
+| `/inventory/` | Übersicht |
+| `/inventory/checkout` | Ausleihe |
+| `/inventory/borrow-scanner` | Scanner |
+| `/inventory/print-qr` | QR-Druck |
+| `/inventory/api/*` | JSON-API |
+| `/inventory/public/product/<id>` | Öffentlich |
 
-### Produkt erstellen
+## Admin
 
-1. Klicken Sie auf "Neues Produkt"
-2. Füllen Sie die Felder aus:
-   - **Name**: Produktname
-   - **Beschreibung**: Produktbeschreibung
-   - **Kategorie**: Produktkategorie
-   - **Lagerort**: Wo wird das Produkt gelagert?
-   - **Anzahl**: Verfügbare Anzahl
-   - **Bild**: Produktbild (optional)
-3. Speichern Sie das Produkt
+**Einstellungen → Admin → Inventar** (Kategorien, Ownership-Text, …).
 
-![Produkt erstellen](images/inventory-product-create.png)
+## Rechte
 
-### Produkte bearbeiten
-
-1. Öffnen Sie ein Produkt
-2. Klicken Sie auf "Bearbeiten"
-3. Nehmen Sie Änderungen vor
-4. Speichern Sie die Änderungen
+Modul: `module_inventory`.
 
 ---
 
-## QR-Codes
-
-### QR-Code generieren
-
-1. Öffnen Sie ein Produkt
-2. Klicken Sie auf "QR-Code generieren"
-3. Der QR-Code wird angezeigt und kann gedruckt werden
-
-### QR-Code scannen
-
-1. Verwenden Sie die Scanner-Funktion
-2. Scannen Sie einen QR-Code
-3. Das entsprechende Produkt wird angezeigt
-
----
-
-## Ausleihsystem
-
-### Produkt ausleihen
-
-1. Öffnen Sie ein Produkt
-2. Klicken Sie auf "Ausleihen"
-3. Wählen Sie den Ausleiher aus
-4. Geben Sie ein Rückgabedatum ein (optional)
-5. Bestätigen Sie die Ausleihe
-
-### Produkt zurückgeben
-
-1. Gehen Sie zu "Meine Ausleihen"
-2. Wählen Sie eine Ausleihe aus
-3. Klicken Sie auf "Zurückgeben"
-4. Bestätigen Sie die Rückgabe
-
-### Ausleihen verwalten
-
-- **Meine Ausleihen**: Alle Ihre aktuellen Ausleihen
-- **Alle Ausleihen**: Alle Ausleihen (Administratoren)
-- **Ausleihhistorie**: Vergangene Ausleihen
-
----
-
-## Inventurlisten
-
-### Inventurliste erstellen
-
-1. Gehen Sie zu Inventur → Liste
-2. Wählen Sie Kategorien oder Produkte aus
-3. Klicken Sie auf "PDF exportieren"
-4. Die Inventurliste wird als PDF generiert
-
----
-
-## API
-
-### Produkte abrufen
-
-```http
-GET /api/inventory/products
-```
-
-### Produkt ausleihen
-
-```http
-POST /inventory/borrow/{product_id}
-Content-Type: application/x-www-form-urlencoded
-
-borrower_id=1&return_date=2025-01-30
-```
-
----
-
-## Häufige Fragen
-
-**F: Kann ich mehrere Produkte gleichzeitig ausleihen?**
-A: Ja, Sie können mehrere Produkte in einer Transaktion ausleihen.
-
-**F: Werden QR-Codes automatisch generiert?**
-A: QR-Codes können manuell für jedes Produkt generiert werden.
-
----
-
-**Weitere Informationen:**
-- [Dashboard](Dashboard)
-- [API-Dokumentation](API)
-
+<p align="center"><sub>Prismateams 3.0.1</sub></p>

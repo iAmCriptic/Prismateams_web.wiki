@@ -1,141 +1,81 @@
-# Deployment
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Prismateams Logo" width="96">
+</p>
 
-Diese Anleitung beschreibt das Deployment von Prismateams auf einem Produktionsserver.
+<h1 align="center">Deployment</h1>
 
-## 📋 Inhaltsverzeichnis
+<p align="center">
+  <img src="https://img.shields.io/badge/version-3.0.1-7c3aed?style=flat-square" alt="Version 3.0.1">
+  <img src="https://img.shields.io/badge/Gunicorn-Nginx-009639?style=flat-square" alt="Gunicorn Nginx">
+</p>
 
-- [Übersicht](#übersicht)
-- [Voraussetzungen](#voraussetzungen)
-- [Deployment-Schritte](#deployment-schritte)
-- [Wartung](#wartung)
-- [Performance-Optimierung](#performance-optimierung)
-
----
-
-## Übersicht
-
-Diese Anleitung beschreibt das Deployment auf einem Ubuntu Server. Für andere Betriebssysteme können die Schritte angepasst werden.
-
-**Empfohlene Umgebung:**
-- Ubuntu Server 22.04 LTS oder höher
-- Nginx als Reverse Proxy
-- Gunicorn als WSGI-Server
-- Supervisor für Prozessverwaltung
-- MariaDB/MySQL als Datenbank
+<p align="center">
+  <a href="Home">Home</a> ·
+  <a href="Installation">Installation</a> ·
+  <a href="Troubleshooting">Troubleshooting</a>
+</p>
 
 ---
 
-## Voraussetzungen
+## Typische Produktionsarchitektur
 
-### Systemanforderungen
+```
+Browser → Nginx (TLS) → Gunicorn (WSGI / Socket.IO)
+                ↘ optional Redis
+                ↘ MariaDB
+                ↘ OnlyOffice / Excalidraw-Container (optional)
+```
 
-- **RAM**: Mindestens 2 GB (4 GB empfohlen)
-- **CPU**: Mindestens 2 Kerne
-- **Speicherplatz**: Mindestens 20 GB
-- **Betriebssystem**: Ubuntu Server 22.04 LTS oder höher
+Standard nach Skript-Installation oft: Installationsverzeichnis `/var/www/teamportal`, Service `teamportal`. Abweichungen stehen in `install-report.txt`.
 
-### Software-Anforderungen
+## systemd
 
-- Python 3.8 oder höher
-- MariaDB/MySQL
-- Nginx
-- Supervisor
-- Git
+```bash
+sudo systemctl status teamportal
+sudo systemctl restart teamportal
+sudo journalctl -u teamportal -f
+```
+
+Einstieg Produktion: `wsgi.py`.
+
+## Redis
+
+Bei **mehreren Gunicorn-Workern** empfohlen:
+
+```env
+REDIS_ENABLED=True
+REDIS_URL=redis://localhost:6379/0
+```
+
+Sonst Socket.IO / Rate-Limits nur im Speicher des jeweiligen Workers – Inkonsistenzen möglich.
+
+## Nginx-Hinweise
+
+- Proxy auf Gunicorn-Socket/Port  
+- WebSocket-Upgrade für `/socket.io/`  
+- Statische Uploads ggf. mit Größenlimits (`client_max_body_size`)  
+- OnlyOffice-Location nur wenn aktiv  
+
+TLS: Certbot (`python3-certbot-nginx`). Dann `SESSION_COOKIE_SECURE=True`.
+
+## Updates
+
+1. Backup DB + `uploads/`  
+2. `git fetch` + Reset/Pull auf gewünschten Branch  
+3. `pip install -r requirements.txt` im venv  
+4. Bei Versionswechsel: Migrationen in `migrations/` (siehe `docs/WARTUNG.md`)  
+5. `systemctl restart teamportal`  
+
+## Backups
+
+- Datenbank-Dump (mysqldump / MariaDB)  
+- Verzeichnis `uploads/`  
+- `.env` und Keys sicher ablegen (nicht öffentlich committen)  
+
+Admin-Backup-Funktionen können ergänzend existieren – nicht als einziges Backup nutzen.
 
 ---
 
-## Deployment-Schritte
-
-### Schritt 1: System vorbereiten
-
-```bash
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y python3 python3-pip python3-venv nginx mariadb-server git supervisor
-```
-
-### Schritt 2: Datenbank einrichten
-
-Siehe [Installation](Installation) für Details zur Datenbank-Einrichtung.
-
-### Schritt 3: Anwendung installieren
-
-Siehe [Installation](Installation) oder [Installation mit OnlyOffice](Installation-OnlyOffice) für Details.
-
-### Schritt 4: SSL-Zertifikat einrichten
-
-```bash
-sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d ihre-domain.de -d www.ihre-domain.de
-```
-
-### Schritt 5: Firewall konfigurieren
-
-```bash
-sudo ufw allow ssh
-sudo ufw allow 'Nginx Full'
-sudo ufw enable
-```
-
----
-
-## Wartung
-
-### Updates einspielen
-
-```bash
-cd /var/www/teamportal
-sudo -u www-data git pull
-sudo ./venv/bin/pip install -r requirements.txt
-sudo supervisorctl restart teamportal
-```
-
-### Backup erstellen
-
-```bash
-# Datenbank-Backup
-sudo mysqldump -u teamportal -p teamportal > backup_$(date +%Y%m%d).sql
-
-# Upload-Verzeichnis sichern
-sudo tar -czf uploads_backup_$(date +%Y%m%d).tar.gz uploads/
-```
-
-### Logs überprüfen
-
-```bash
-# Application Logs
-sudo tail -f /var/log/teamportal/out.log
-sudo tail -f /var/log/teamportal/err.log
-
-# Nginx Logs
-sudo tail -f /var/log/nginx/error.log
-```
-
----
-
-## Performance-Optimierung
-
-### Gunicorn-Worker
-
-Passen Sie die Anzahl der Worker an:
-
-```ini
-# Faustregel: (2 x CPU-Kerne) + 1
-command=/var/www/teamportal/venv/bin/gunicorn -w 9 -b 127.0.0.1:5000 --timeout 600 wsgi:app
-```
-
-### Nginx Caching
-
-```nginx
-location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
-    expires 30d;
-    add_header Cache-Control "public, immutable";
-}
-```
-
----
-
-**Weitere Informationen:**
-- [Installation](Installation)
-- [Installation mit OnlyOffice](Installation-OnlyOffice)
-- [Troubleshooting](Troubleshooting)
-
+<p align="center">
+  <sub>Prismateams 3.0.1</sub>
+</p>

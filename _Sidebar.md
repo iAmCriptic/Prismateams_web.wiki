@@ -1,0 +1,42 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Logo" width="72">
+</p>
+
+**[Prismateams 3.0.1](Home)**
+
+---
+
+### Schnellstart
+- [Installation](Installation)
+- [OnlyOffice](Installation-OnlyOffice)
+- [Einrichtung](Einrichtung)
+- [Deployment](Deployment)
+
+### Module
+- [Dashboard](Dashboard)
+- [Chat](Chat)
+- [Dateien](Dateiverwaltung)
+- [Kalender](Kalender)
+- [Veranstaltungen](Veranstaltungen)
+- [E-Mail](Email)
+- [Kontakte](Kontakte)
+- [Zugangsdaten](Zugangsdaten)
+- [Anleitungen](Bedienungsanleitungen)
+- [Inventar](Inventar)
+- [Wiki](Wiki)
+- [Buchungen](Buchungen)
+- [Musik](Musik)
+- [Shortlinks](Shortlinks)
+- [Media Downloader](Media-Downloader)
+- [Bewertung](Bewertung)
+- [Einstellungen](Einstellungen)
+
+### Technik
+- [API](API)
+- [Sicherheit](Sicherheit)
+- [Troubleshooting](Troubleshooting)
+- [Entwicklung](Entwicklung)
+- [Q&A](Q&A)
+
+### Hinweise
+- [Canvas (entfernt)](Canvas)
