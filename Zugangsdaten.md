@@ -15,22 +15,78 @@
 
 Verschlüsselte Passwort- und Zugangsdatenverwaltung für das Team.
 
-## Funktionen
+---
 
-- Einträge mit Benutzername, Passwort, URL, Notizen  
-- Ordnerstruktur und **Favoriten**  
-- Provider-Badges und verbesserte Suche  
-- Kontextmenüs für schnelle Aktionen  
-- Speicherung mit **Fernet** (`CREDENTIAL_ENCRYPTION_KEY`)  
-- Passwort anzeigen / kopieren  
-- Favicon-Erkennung für URLs  
+## Zugangsdatum anlegen
+
+1. **Zugangsdaten → Neu**
+2. Felder ausfüllen:
+   - **Website-Name** (Anzeigename)
+   - **URL** (optional, für Favicon-Erkennung)
+   - **Benutzername**
+   - **Passwort** (wird verschlüsselt gespeichert)
+   - **Notizen**
+   - **Ordner** zuweisen
+   - Als **Favorit** markieren
+3. **Speichern**
+
+---
+
+## Zugangsdaten nutzen
+
+In der Übersicht:
+
+1. Eintrag öffnen oder per Kontextmenü:
+   - **Passwort einblenden** (Auge-Symbol)
+   - **Passwort kopieren** (Zwischenablage)
+   - **Benutzername kopieren**
+   - **URL öffnen** (neuer Tab)
+2. **Provider-Badge** zeigt erkannten Dienst (aus URL/Favicon)
+3. **Suche** über Name, URL, Benutzername, Notizen
+
+---
+
+## Ordner verwalten
+
+1. **Ordner erstellen** mit Name und Farbe
+2. Einträge per **Drag & Drop** in Ordner ziehen
+3. Ordner-Reihenfolge per hoch/runter anpassen
+4. Ordner löschen → Einträge bleiben im Bereich (ohne Ordner)
+
+---
+
+## Bereiche (Sichtbarkeit)
+
+| Bereich | Beschreibung |
+|---------|--------------|
+| **Privat** | Nur für dich sichtbar |
+| **Team** | Für ein bestimmtes Team |
+| **Public** | Teamweit sichtbar |
+
+Beim Anlegen/Bearbeiten die Sichtbarkeit wählen.
+
+---
+
+## Favoriten
+
+- Stern-Symbol → Favorit
+- Sidebar: Filter **Favoriten**
+- Dashboard-Widget: Zugangsdaten oder nur Favoriten anzeigen
+
+---
+
+## Sicherheit
+
+- Speicherung mit **Fernet** (`CREDENTIAL_ENCRYPTION_KEY` in `.env`)
+- Key **niemals wechseln**, sonst sind alte Einträge unlesbar
+- Keys nie committen
+
+---
 
 ## Rechte
 
-- Modul: `module_credentials`  
-- **Gäste: kein Zugriff**  
-
-Ohne gültigen Encryption-Key in `.env` funktioniert das Modul nicht zuverlässig – Key nicht wechseln, sonst sind alte Einträge nicht mehr lesbar.
+- Modul: `module_credentials`
+- **Gäste: kein Zugriff**
 
 ---
 

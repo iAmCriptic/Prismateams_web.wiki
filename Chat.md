@@ -13,35 +13,112 @@
 
 ---
 
-Team-Kommunikation: Hauptchat, Gruppen und Direktnachrichten.
+Team-Kommunikation mit Hauptchat, Gruppen, Direktnachrichten und Echtzeit-Updates.
 
-## Funktionen
+## Chat-Typen
 
-- Team-, Gruppen- und Direktchats  
-- Chats **anpinnen** (begrenzt)  
-- Medien-Upload, Umfragen, Termin-RSVP in Nachrichten  
-- Echtzeit über **Socket.IO** (bei Multi-Worker: Redis)  
-- **Web Push**-Benachrichtigungen (VAPID)  
-- Desktop-/Mobile-Layout-Präferenz  
+| Typ | Beschreibung |
+|-----|--------------|
+| **Haupt-Chat** | Teamweiter Chat, immer oben, nicht löschbar/pinnbar |
+| **Gruppen-Chat** | Benannter Chat mit mehreren Mitgliedern |
+| **Direktnachricht (DM)** | 1:1 zwischen zwei Nutzern |
+| **Team-Chat** | Automatisch pro Team, Mitglieder folgen dem Team |
 
-## Routen (Auswahl)
+---
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/chat/` | Übersicht |
-| `/chat/<id>` | Chat öffnen |
-| `/chat/create` | Gruppe anlegen |
-| `/chat/direct/<user_id>` | Direktnachricht |
+## Chat öffnen und Nachrichten senden
+
+1. Modul **Chats** öffnen
+2. Desktop: automatische Weiterleitung zum Haupt-Chat; Mobile: Chatliste mit `?list=1`
+3. Chat in der Sidebar wählen
+4. Nachricht eingeben → **Senden**
+5. Optional:
+   - **Datei anhängen** (Upload in `uploads/chat/`)
+   - **Sprachnachricht** aufnehmen (Mikrofon-Berechtigung nötig)
+6. Beim Öffnen: ungelesene Nachrichten werden als gelesen markiert
+
+---
+
+## Gruppe oder Direktnachricht erstellen
+
+### Direktnachricht
+
+1. **Neuer Chat** klicken
+2. Person antippen → bestehender DM wird wiederverwendet oder neu angelegt
+
+### Gruppen-Chat
+
+1. **Neuer Chat** → Mitglieder auswählen
+2. **Gruppenname** eingeben (Pflicht)
+3. Optional: Beschreibung und Gruppenbild
+4. **Gruppe erstellen**
+
+---
+
+## Gruppe verwalten
+
+1. Chat-Menü → **Einstellungen**
+2. Name, Beschreibung, Gruppenbild und Mitglieder anpassen
+3. **Speichern**
+4. **Gruppe löschen** (unwiderruflich; Haupt- und Team-Chats nicht löschbar)
+
+---
+
+## Chats anpinnen
+
+1. In der Chatliste das **Pin-Symbol** nutzen
+2. Maximal **6 Chats** gleichzeitig pinnbar
+3. Der Haupt-Chat ist immer oben und kann nicht gepinnt werden
+
+---
+
+## Spezielle Nachrichtentypen
+
+### Datei senden
+
+Anhang-Button → Datei wählen → Upload und Versand im Chat.
+
+### Ordner-Link senden
+
+Anhang-Menü → **Ordner** aus dem Dateimodul wählen → Empfänger können direkt in den Ordner springen.
+
+### Kalender-Termin teilen
+
+Termin aus dem Kalender verknüpfen → Empfänger sehen den Termin mit Zusage-Status (Ja/Nein/Vielleicht).
+
+### Abstimmung (Poll)
+
+1. Anhang-Menü → **Abstimmung**
+2. Überschrift, Beschreibung, Optionen (eine pro Zeile) eingeben
+3. Optional: Mehrfachauswahl erlauben
+4. Senden → Teilnehmer stimmen per Klick ab (Live-Zähler)
+
+---
+
+## Push-Benachrichtigungen
+
+1. **Einstellungen → Benachrichtigungen** → Push aktivieren
+2. Browser-Berechtigung erteilen (HTTPS erforderlich)
+3. Modul-Toggle **Chat-Benachrichtigungen** aktivieren
+4. Pro Chat ein-/ausschaltbar
+5. **Test senden** zur Prüfung
+
+Neue Nachrichten lösen Push an andere Mitglieder aus – auch bei geschlossenem Browser.
+
+---
+
+## Echtzeit & API
+
+- **Socket.IO** für Live-Nachrichten (bei Multi-Worker: Redis nötig)
+- REST: `/api/chats`, Nachrichten senden/lesen, Pins – siehe [API](API)
+
+---
 
 ## Rechte
 
-- Modul: `module_chat`  
-- Gäste nur in Chats, in denen sie Mitglied sind  
-
-## API & Realtime
-
-REST: `/api/chats`, Nachrichten senden/lesen, Pins – siehe [API](API).  
-WebSocket: `/socket.io/`.
+- Modul: `module_chat`
+- **Gäste:** nur in Chats, in denen sie Mitglied sind
+- Chat-spezifisches Stummschalten pro Chat möglich
 
 ---
 

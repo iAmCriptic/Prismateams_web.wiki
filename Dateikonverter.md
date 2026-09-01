@@ -15,23 +15,59 @@
 
 Asynchrone Dateikonvertierung: Upload → Format wählen → Download.
 
-## Unterstützte Kategorien
+---
 
-| Kategorie | Formate / Aktionen |
-|-----------|-------------------|
-| Audio | MP3, WAV, OGG, FLAC, AAC, M4A, Opus u. a. |
-| Bild | JPEG, PNG, WebP, BMP, TIFF, GIF |
-| PDF | Konvertierung und Seitengrößen (A1–A4) |
-| Dokumente | DOCX, ODT, XLSX, CSV, PPTX u. a. (LibreOffice) |
+## Datei konvertieren
 
-## Funktionen
+1. Modul **Dateikonverter** öffnen
+2. **Datei hochladen** (Drag & Drop oder Klick)
+3. Unterstützte Kategorien werden erkannt:
 
-- Drag & Drop Upload  
-- Job-Queue mit Statusanzeige  
-- Parallele Aufträge begrenzt (`FILE_CONVERTER_MAX_CONCURRENT`)  
-- Automatische Bereinigung nach Retention (`FILE_CONVERTER_RETENTION_HOURS`)  
+| Kategorie | Beispiel-Formate |
+|-----------|-----------------|
+| **Audio** | MP3, WAV, OGG, FLAC, AAC, M4A, Opus |
+| **Bild** | JPEG, PNG, WebP, BMP, TIFF, GIF |
+| **PDF** | Konvertierung, Seitengrößen (A1–A4) |
+| **Dokument** | DOCX, ODT, XLSX, CSV, PPTX (LibreOffice) |
 
-## Env (Auszug)
+4. **Zielformat** oder **Größenanpassung** wählen
+5. **Konvertieren** klicken
+6. Job-Status verfolgen
+7. Fertige Datei **herunterladen**
+
+---
+
+## Auftragsliste
+
+1. Tab **Aufträge** öffnen
+2. Alle eigenen Jobs mit Status:
+   - Wartend · In Bearbeitung · Fertig · Fehler
+3. Fertige Dateien herunterladen
+4. **Liste leeren** (alte Jobs entfernen)
+
+---
+
+## Unterstützte Upload-Formate
+
+Audio: mp3, wav, ogg, flac, aac, m4a, opus, wma  
+Bild: jpg, jpeg, png, webp, bmp, tiff, gif  
+PDF: pdf  
+Dokumente: docx, doc, odt, rtf, xlsx, xls, ods, csv, pptx, ppt, odp
+
+---
+
+## Server-Anforderungen
+
+| Konvertierung | Benötigt |
+|---------------|----------|
+| Audio | FFmpeg (`FFMPEG_PATH`) |
+| Bild | Pillow (integriert) |
+| PDF | integriert |
+| Office | LibreOffice (`LIBREOFFICE_PATH`) |
+
+---
+
+## Env (Admin)
 
 ```env
 FILE_CONVERTER_RETENTION_HOURS=24
@@ -39,19 +75,14 @@ FILE_CONVERTER_MAX_CONCURRENT=2
 LIBREOFFICE_PATH=
 ```
 
-Office-Konvertierung benötigt **LibreOffice** auf dem Server.
+Dateien werden nach Retention automatisch gelöscht.
 
-## Routen
-
-| Pfad | Beschreibung |
-|------|--------------|
-| `/file-converter/` | Konvertieren |
-| `/file-converter/jobs` | Auftragsliste |
+---
 
 ## Rechte
 
-- Modul: `module_file_converter`  
-- Jeder Nutzer sieht nur eigene Aufträge  
+- Modul: `module_file_converter`
+- Jeder Nutzer sieht nur **eigene Aufträge**
 
 ---
 

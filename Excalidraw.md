@@ -13,35 +13,89 @@
 
 ---
 
-Zeichenmodul mit integriertem **Excalidraw**-Editor – Nachfolger des früheren Canvas-Moduls.
+Zeichenmodul mit integriertem Excalidraw-Editor – Nachfolger des früheren Canvas-Moduls.
 
-## Funktionen
+---
 
-| Feature | Beschreibung |
-|---------|--------------|
-| Zeichnungen | Freihand, Formen, Text, Pfeile, Sticky Notes |
-| Sichtbarkeit | Privat, Team oder öffentlich (wie Wiki, Umfragen) |
-| Live-Kollaboration | Gemeinsames Zeichnen in Echtzeit (wenn aktiviert) |
-| Versionen | Automatisches Speichern, Versionsverlauf (max. 3) |
-| Freigaben | Öffentliche Links mit optional Passwort |
-| Thumbnails | Vorschau in der Übersicht |
+## Zeichnung erstellen
 
-## Routen (Auswahl)
+1. **Excalidraw → Neue Zeichnung**
+2. Oder: bestehende `.excalidraw`-Datei **hochladen**
+3. Editor öffnet sich mit Werkzeugen:
+   - Freihand, Rechteck, Kreis, Pfeil, Linie
+   - Text, Sticky Notes
+   - Auswahl, Radierer
+4. **Automatisches Speichern** – Änderungen werden laufend gespeichert
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/excalidraw/` | Übersicht |
-| `/excalidraw/drawing/<id>` | Editor |
-| `/excalidraw/create` | Neue Zeichnung |
+---
+
+## Zeichnungen verwalten
+
+In der Übersicht:
+
+| Aktion | Beschreibung |
+|--------|--------------|
+| **Öffnen** | Im Editor bearbeiten |
+| **Umbenennen** | Titel ändern |
+| **Download** | Als `.excalidraw` herunterladen |
+| **Löschen** | Zeichnung entfernen |
+| **Freigeben** | Öffentlichen Link erstellen |
+
+Filter nach Sichtbarkeit: **Privat** · **Team** · **Öffentlich**
+
+---
+
+## Live-Kollaboration
+
+Wenn ein Excalidraw-Collab-Server konfiguriert ist:
+
+1. Zeichnung öffnen
+2. Andere Nutzer mit Zugriff sehen Änderungen in Echtzeit
+3. Gemeinsames Zeichnen wie in einem Whiteboard
+
+Ohne Collab-Server: Einzelbearbeitung (kein Live-Sync).
+
+---
+
+## Versionen
+
+- Automatisches Speichern bei jeder Änderung
+- **Versionsverlauf** (max. 3 Versionen)
+- Ältere Versionen ansehen und ggf. wiederherstellen
+
+---
+
+## Freigabelinks
+
+1. Zeichnung → **Freigeben**
+2. Link erstellen mit optional **Passwort**
+3. Externe können die Zeichnung ansehen (ohne Login)
+4. Links verwalten: Passwort ändern, deaktivieren
+
+---
+
+## Sichtbarkeit
+
+Beim Erstellen/Bearbeiten:
+
+| Modus | Wer sieht die Zeichnung |
+|-------|------------------------|
+| **Privat** | Nur du |
+| **Team** | Mitglieder des gewählten Teams |
+| **Öffentlich** | Alle Portal-Nutzer mit Modulzugriff |
+
+---
 
 ## Admin / Betrieb
 
-Optional kann ein eigener Excalidraw-Collab-Server angebunden werden (`EXCALIDRAW_*` in `.env`). Ohne Collab-Server funktioniert das Modul im Einzelbearbeitungsmodus.
+Optional in `.env`: `EXCALIDRAW_*` für eigenen Collab-Server.
+
+---
 
 ## Rechte
 
-- Modul: `module_excalidraw`  
-- Sichtbarkeitsmodell wie bei Wiki und Umfragen (privat / Team / öffentlich)  
+- Modul: `module_excalidraw`
+- Bearbeiten: Ersteller und berechtigte Teammitglieder
 
 ---
 

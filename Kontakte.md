@@ -7,36 +7,69 @@
 <p align="center">
   <img src="https://img.shields.io/badge/modul-Kontakte-7c3aed?style=flat-square" alt="Kontakte">
   <img src="https://img.shields.io/badge/key-module__contacts-00bcd4?style=flat-square" alt="module_contacts">
-  <img src="https://img.shields.io/badge/neu-3.x-22c55e?style=flat-square" alt="Neu">
 </p>
 
-<p align="center"><a href="Home">Home</a> · <a href="Veranstaltungen">Veranstaltungen</a> · <a href="Email">E-Mail</a></p>
+<p align="center"><a href="Home">Home</a> · <a href="Veranstaltungen">Veranstaltungen</a></p>
 
 ---
 
-Zentrale Kontaktverwaltung für das Team.
+Team-Kontaktverwaltung mit Suche, Favoriten und Schnellaktionen.
 
-## Funktionen
+---
 
-- Kontakte anlegen, bearbeiten, suchen, filtern  
-- **Favoriten** (`?view=favorites`)  
-- Verknüpfung mit Veranstaltungen  
-- Bei E-Mail-Modul: Direkt aus dem Kontakt schreiben (wenn Rechte vorhanden)  
-- API-Suche für andere Module  
+## Kontakt anlegen
 
-## Routen
+1. **Kontakte → Neu**
+2. Felder ausfüllen:
+   - **Name** (Pflicht)
+   - **E-Mail** (Pflicht, muss eindeutig sein)
+   - Optional: Anrede, Telefon, Notizen, Sortiername
+3. **Speichern**
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/contacts/` | Liste |
-| `/contacts/create` | Neu |
-| `/contacts/<id>/edit` | Bearbeiten |
-| `/contacts/favorite/<id>` | Favorit |
-| `/contacts/api/search` | Suche |
+---
+
+## Kontakte finden und verwalten
+
+1. **Volltextsuche** in der Übersicht nutzen
+2. **Filter:** Name, E-Mail, Telefon, Notiz
+3. **Sortierung** und **Listen-/Rasteransicht** umschalten
+4. Sidebar: **Alle** oder **Favoriten**
+
+### Schnellaktionen (Kontextmenü)
+
+- **Anrufen** (Telefon-Link)
+- **E-Mail schreiben** (Mailto)
+- **Kopieren** (E-Mail/Telefon in Zwischenablage)
+- **Als Favorit markieren**
+
+---
+
+## Favoriten
+
+1. Stern-Symbol am Kontakt klicken
+2. Favoriten erscheinen in der Sidebar unter **Favoriten**
+3. Favoriten können im **Dashboard-Widget** angezeigt werden (bis 5 Kontakte)
+
+---
+
+## Verwendung in anderen Modulen
+
+- **Veranstaltungen:** Ansprechpartner aus Kontakten wählen
+- **Inventar:** Kontaktdaten bei Ausleihe
+- **Dashboard:** Kontakte-Widget
+
+---
+
+## Sichtbarkeit
+
+Kontakte können **privat**, **Team** oder **öffentlich** sein (wie Wiki, Umfragen, Excalidraw).
+
+---
 
 ## Rechte
 
-Modul: `module_contacts` (auch für Gäste freigebbar).
+- Modul: `module_contacts`
+- Bearbeiten: Ersteller und berechtigte Teammitglieder
 
 ---
 

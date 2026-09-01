@@ -13,34 +13,134 @@
 
 ---
 
-Cloud-Speicher mit Ordnern, Freigaben und optionalem Office-Editor.
+Cloud-Speicher mit Ordnern, Freigaben, privater Ablage und optionalem Office-Editor.
 
-## Funktionen
+## Bereiche (Sidebar)
 
-| Feature | Beschreibung |
+| Bereich | Beschreibung |
 |---------|--------------|
-| Ordner & Dateien | Hierarchie, Verschieben, Umbenennen |
-| Versionierung | Letzte Versionen (konfiguriert, typ. max. 3) |
-| Private Bereiche | Persönliche Ablage (Admin-Schalter) |
-| Quotas | Speicherlimit pro Nutzer |
-| Favoriten | Ordner favorisieren |
-| Freigaben | Teilen mit Nutzern / öffentliche Links |
-| Dropbox-Mode | Upload in Freigabeordner ohne Login |
-| Soft-Locks | Gleichzeitiges Bearbeiten von Text/Markdown |
-| OnlyOffice | Optional Word/Excel/PowerPoint im Browser |
-| Kommentare | Threading & Mentions an Dateien |
+| **Meine Ablage** | Persönlicher privater Ordner |
+| **Public** | Teamweit sichtbare öffentliche Ablage |
+| **Team** | Ordner pro Team (nur für Teammitglieder) |
+| **Freigaben** | Von dir geteilte Links |
+| **Papierkorb** | Gelöschte Dateien (wiederherstellen oder endgültig löschen) |
 
-## Admin
+---
 
-**Einstellungen → Admin → Dateien** u. a.:
+## Dateien und Ordner verwalten
 
-- Private Ordner, Sharing, Dropbox  
-- Max. Dateigröße, Speicherquota  
+### Durchsuchen
+
+1. Modul **Dateien** öffnen
+2. Bereich in der Sidebar wählen
+3. Ordner anklicken zum Navigieren
+4. **Listen- oder Rasteransicht** umschalten
+5. Suche im aktuellen Ordner nutzen
+
+### Hochladen oder erstellen
+
+1. **NEU** klicken → Option wählen:
+   - Dateien hochladen
+   - Ordner hochladen (Struktur bleibt erhalten)
+   - Ordner erstellen
+   - Office-Datei (Word/Excel/PowerPoint) erstellen
+   - Markdown/Text-Datei erstellen
+2. Bei **Namenskonflikt:** Dialog „Neue Version erstellen“
+3. **Speicherquota** wird vor Upload geprüft
+
+### Ordner bearbeiten
+
+- **Umbenennen**, **Farbe** setzen, **verschieben** (Drag & Drop)
+- **Favoriten:** bis zu 10 Ordner als Favorit markieren (Schnellzugriff in Sidebar)
+
+### Dateien bearbeiten
+
+- **Umbenennen**, **verschieben**, **löschen** (→ Papierkorb)
+- **Versionen:** bei erneutem Upload mit gleichem Namen entsteht eine neue Version (max. 3)
+- **Kommentare** mit Mentions an Dateien
+
+---
+
+## Freigaben (öffentliche Links)
+
+So teilst du Dateien oder Ordner mit externen Personen:
+
+1. Kontextmenü → **Freigeben**
+2. Modus wählen:
+   - **Betrachten** – nur lesen
+   - **Bearbeiten** – ONLYOFFICE oder Texteditor
+   - **Briefkasten** – nur Upload von außen
+3. Optional: **Passwort** und **Ablaufdatum**
+4. Link kopieren und teilen
+5. Externe geben beim ersten Zugriff ihren Namen ein (wird protokolliert)
+
+Freigaben verwalten: Labels setzen, Passwort ändern, Link deaktivieren, Zugriffslog einsehen.
+
+---
+
+## Briefkasten (Dropbox-Mode)
+
+Öffentlicher Upload-Link für einen Ordner – ohne Portal-Login:
+
+1. Ordner → **Zum Briefkasten machen**
+2. Link teilen (optional Passwort/Ablauf)
+3. Externe laden über die Upload-Seite Dateien hoch
+4. Link jederzeit neu generieren oder deaktivieren
+
+---
+
+## Interne Freigabe (ACL)
+
+Für Portal-Nutzer innerhalb des Systems:
+
+1. Ordner/Datei → **Intern freigeben**
+2. Empfänger: **alle**, **Person** oder **Team**
+3. Recht: **Betrachten** oder **Bearbeiten**
+
+---
+
+## Office & Text bearbeiten
+
+### ONLYOFFICE (Word, Excel, PowerPoint)
+
+1. Office-Datei öffnen → **Bearbeiten**
+2. Editor lädt im Browser (OnlyOffice muss konfiguriert sein)
+3. Kollaboratives Bearbeiten möglich
+
+### Markdown / Text (Soft-Lock)
+
+1. `.md` oder Textdatei → **Bearbeiten**
+2. Vollbild-Editor öffnet sich
+3. **Exklusiver Lock:** andere Nutzer sehen „wird gerade von … bearbeitet“
+4. Speichern erzeugt neue Version
+
+---
+
+## Private Ablage & Papierkorb
+
+- **Meine Ablage:** persönlicher Root-Ordner (Admin kann Feature global ein/aus)
+- **Löschen** → Datei/Ordner landet im Papierkorb
+- **Wiederherstellen** oder **Endgültig löschen**
+- Team-Ablage: nur für zugewiesene Teams sichtbar
+
+---
+
+## Admin-Einstellungen
+
+**Einstellungen → Admin → Dateien:**
+
+- Private Ordner ein/aus
+- Sharing, Dropbox-Mode
+- Max. Dateigröße, Speicherquota pro Nutzer
+- OnlyOffice-Integration
+
+---
 
 ## Rechte
 
-- Modul: `module_files`  
-- Private Ordner: keine Gäste  
+- Modul: `module_files`
+- Private Ordner: **keine Gäste**
+- Gäste: nur freigegebene Ordner/Dateien
 
 ## API
 

@@ -13,36 +13,99 @@
 
 ---
 
-Formular-Builder für interne und öffentliche Umfragen – neu in Version 3.3.
+Formular-Builder für interne und öffentliche Umfragen mit Auswertung.
 
-## Funktionen
+---
 
-| Feature | Beschreibung |
-|---------|--------------|
-| Builder | Seiten, Fragen, Logikregeln, Vorschau |
-| Fragentypen | Text, Auswahl, Mehrfachauswahl, Skala, Datum u. a. |
-| Logik | Bedingte Anzeige von Seiten/Fragen |
-| Öffentlicher Link | Ausfüllen ohne Login über Token-URL |
-| E-Mail-Verifizierung | Optional vor dem Absenden |
-| Bot-Schutz | reCAPTCHA / Turnstile bei öffentlichen Formularen |
-| Auswertung | Diagramme, Zusammenfassung, CSV-Export |
-| Sichtbarkeit | Privat, Team oder öffentlich |
+## Umfrage erstellen
 
-## Routen (Auswahl)
+1. **Umfragen → Neue Umfrage**
+2. **Titel** eingeben
+3. Im **Builder** bearbeiten (siehe unten)
+4. **Einstellungen** konfigurieren
+5. **Vorschau** testen
+6. **Freigeben** → öffentlichen Link erhalten
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/surveys/` | Übersicht |
-| `/surveys/create` | Neue Umfrage |
-| `/surveys/<id>/edit` | Builder |
-| `/surveys/<id>/results` | Ergebnisse |
-| `/surveys/fill/<token>` | Öffentliches Ausfüllen |
+---
+
+## Builder (Formular erstellen)
+
+### Seiten
+
+1. **Seite hinzufügen** (mehrseitige Umfragen)
+2. Seiten per Drag & Drop sortieren
+3. Pro Seite: Fragen hinzufügen
+
+### Fragentypen
+
+| Typ | Beschreibung |
+|-----|--------------|
+| **Kurztext** | Einzeilige Antwort |
+| **Langtext** | Mehrzeilige Antwort |
+| **Einfachauswahl** | Radio-Buttons |
+| **Mehrfachauswahl** | Checkboxen |
+| **Skala** | Bewertungsskala (z. B. 1–5) |
+| **Datum** | Datumsauswahl |
+
+### Logikregeln
+
+Bedingte Anzeige von Seiten oder Fragen:
+
+1. **Logikregel hinzufügen**
+2. Bedingung: „Wenn Frage X Antwort Y ist …“
+3. Aktion: „… dann Seite/Frage Z anzeigen/verstecken“
+
+### Header-Bild
+
+Optional ein Bild oben auf der Umfrage-Seite hochladen.
+
+---
+
+## Einstellungen
+
+| Option | Beschreibung |
+|--------|--------------|
+| **Öffentlich ausfüllbar** | Link ohne Login |
+| **E-Mail-Verifizierung** | Bestätigungscode per E-Mail vor dem Absenden |
+| **Eine Antwort pro E-Mail** | Doppelte Teilnahme verhindern |
+| **Layout** | Scroll (eine Seite) oder mehrseitig |
+| **Fortschrittsbalken** | Anzeige des Fortschritts |
+| **Bot-Schutz** | reCAPTCHA / Turnstile |
+
+---
+
+## Öffentlich ausfüllen (für Teilnehmer)
+
+1. Öffentlichen Link öffnen
+2. Ggf. **E-Mail eingeben** und **Bestätigungscode** eingeben
+3. Fragen beantworten (Logikregeln steuern sichtbare Fragen)
+4. **Absenden** → Bestätigungsseite
+
+---
+
+## Ergebnisse auswerten
+
+1. Umfrage → **Ergebnisse**
+2. **Diagramme** pro Frage (Balken, Kreis, …)
+3. **Zusammenfassung** mit Antwortanzahl
+4. **Einzelantworten** einsehen
+5. **CSV-Export** für Excel/Auswertung
+
+---
+
+## Sichtbarkeit
+
+Umfragen können **privat**, **Team** oder **öffentlich** sein (für Portal-Nutzer in der Übersicht).
+
+Der **öffentliche Ausfüll-Link** ist unabhängig davon – er funktioniert auch ohne Portal-Login.
+
+---
 
 ## Rechte
 
-- Modul: `module_surveys`  
-- Ersteller und berechtigte Teammitglieder können bearbeiten und Ergebnisse einsehen  
-- Öffentliche Links sind unabhängig vom Portal-Login  
+- Modul: `module_surveys`
+- Ersteller und berechtigte Teammitglieder: bearbeiten + Ergebnisse
+- Teilnehmer: nur über öffentlichen Link
 
 ---
 

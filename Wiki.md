@@ -15,27 +15,81 @@
 
 Internes Team-Wiki mit Markdown – nicht zu verwechseln mit diesem GitHub-Wiki.
 
-## Funktionen
+---
 
-- Seiten erstellen / bearbeiten (Markdown)  
-- Slugs, Kategorien, Tags, Suche  
-- Sichtbarkeit: **privat**, **Team** oder **öffentlich**  
-- **Versionierung** / Historie (max. 3 Versionen)  
-- Favoriten  
-- **Kommentare** mit Mentions (gemeinsames Kommentar-System wie bei Dateien)  
+## Wiki-Seite erstellen
 
-## Routen
+1. **Wiki → Erstellen** (oder Plus-Button)
+2. Felder ausfüllen:
+   - **Titel** (wird automatisch zu einem URL-Slug)
+   - **Kategorie** wählen oder neue anlegen
+   - **Tags** hinzufügen
+   - **Sichtbarkeit:** Privat · Team · Öffentlich
+3. **Inhalt** im Markdown-Editor schreiben:
+   - Toolbar: Fett, Kursiv, Links, Bilder, Listen
+   - **LaTeX** für Formeln
+   - **Mermaid** für Diagramme
+   - **Wiki-Links** zu anderen Seiten (`[[Seitentitel]]`)
+4. **Vorschau** prüfen
+5. **Erstellen**
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/wiki/` | Start |
-| `/wiki/view/<slug>` | Seite |
-| `/wiki/create` · `/wiki/edit/<slug>` | Bearbeiten |
-| `/wiki/history/<slug>` | Versionen |
+---
+
+## Seite bearbeiten
+
+1. Seite öffnen → **Bearbeiten**
+2. Inhalt ändern
+3. **Speichern** → neue Version wird angelegt (max. 3 Versionen)
+
+---
+
+## Versionen & Historie
+
+1. Seite öffnen → **Historie**
+2. Alle Versionen mit Datum und Autor
+3. Ältere Version **ansehen** (nicht direkt editierbar)
+4. Bei Bedarf Inhalt kopieren und in aktuelle Version einfügen
+
+---
+
+## Suchen & Filtern
+
+- **Volltextsuche** über Titel, Inhalt und Slug
+- Filter nach **Kategorie** oder **Tag**
+- Sortierung: Aktualisiert · Erstellt · Titel
+- **Nur Favoriten** anzeigen
+
+---
+
+## Favoriten
+
+1. Stern-Symbol an einer Seite
+2. Favoriten erscheinen in der Sidebar
+3. Dashboard-Widgets: „Neueste Wiki-Einträge“ und „Meine Wiki-Favoriten“
+
+---
+
+## Kommentare
+
+1. Am Seitenende **Kommentar schreiben**
+2. **Mentions** mit `@Name` – der Nutzer wird benachrichtigt
+3. Threading wie im Dateimodul
+
+---
+
+## Kategorien & Tags
+
+- **Kategorien:** grobe Einordnung (z. B. „Technik“, „Prozesse“)
+- **Tags:** feinere Schlagwörter (z. B. „onboarding“, „api“)
+- Beides in der Sidebar als Filter
+
+---
 
 ## Rechte
 
-Modul: `module_wiki`.
+- Modul: `module_wiki`
+- **Ansehen:** je nach Sichtbarkeit (privat/Team/öffentlich)
+- **Bearbeiten:** Ersteller und berechtigte Teammitglieder
 
 ---
 

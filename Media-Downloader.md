@@ -14,19 +14,71 @@
 
 ---
 
-Medien-Downloads (z. B. YouTube) – optional über **yt-dlp** / **FFmpeg** oder **clientseitig im Browser**.
+Medien-Downloads (z. B. YouTube) – optional über yt-dlp/FFmpeg oder **clientseitig im Browser**.
 
-## Funktionen
+---
 
-- Einzelvideos, Batches, Playlists  
-- **Clientseitiger Download** – läuft auch in Rechenzentren ohne Server-yt-dlp  
-- Job-Queue mit Statusanzeige  
-- Retention (`MEDIA_DOWNLOADER_RETENTION_HOURS`)  
-- Parallelität (`MEDIA_DOWNLOADER_MAX_CONCURRENT`)  
-- Optional YouTube-Suche (API-Key aus Musik-Einstellungen)  
-- Cookies-Datei für hartnäckige Bot-Checks möglich  
+## Einzelvideo herunterladen
 
-## Env (Auszug)
+1. Modul **Media Download** öffnen
+2. **YouTube- oder YouTube-Music-URL** einfügen
+   - Oder: **Suche** nutzen (YouTube-API-Key in Musik-Einstellungen nötig)
+3. **Format** wählen: MP3 oder MP4
+4. Optional: **Zeitabschnitt** (Start/Ende in Sekunden)
+5. **Download starten**
+6. Fortschritt in der **Job-Liste** verfolgen
+7. Fertige Datei **herunterladen**
+
+> Dateien werden nach `MEDIA_DOWNLOADER_RETENTION_HOURS` (Standard: 1 h) automatisch gelöscht.
+
+---
+
+## Playlist herunterladen
+
+1. **Playlist-URL** einfügen
+2. **Vorschau-Modal** zeigt alle Songs
+3. Optionen:
+   - Alle Songs herunterladen
+   - Pro Song Zeitstempel setzen (Start/Ende)
+4. **Batch-Download** starten
+5. Jobs erscheinen in der Liste (Einzelvideos und Playlists teilen sich das Parallelitätslimit)
+
+---
+
+## Clientseitiger Download
+
+In Rechenzentren ohne Server-yt-dlp:
+
+- Download läuft **direkt im Browser**
+- Server konvertiert nur, wenn nötig
+- Funktioniert auch ohne yt-dlp auf dem Server
+
+---
+
+## YouTube-Anmeldung
+
+Bei Bot-Check oder blockierten Downloads:
+
+1. **Bei YouTube anmelden** klicken
+2. OAuth-Flow durchlaufen
+3. Download erneut versuchen
+
+---
+
+## Job-Liste
+
+| Status | Bedeutung |
+|--------|-----------|
+| **Wartend** | In Queue |
+| **Läuft** | Download/Konvertierung aktiv |
+| **Fertig** | Herunterladen möglich |
+| **Fehler** | Fehlermeldung mit Details |
+
+Jobs können **abgebrochen** werden. Die Liste kann geleert werden.
+
+---
+
+## Env (Server-Admin)
 
 ```env
 MEDIA_DOWNLOADER_RETENTION_HOURS=1
@@ -35,19 +87,13 @@ FFMPEG_PATH=
 # MEDIA_DOWNLOADER_COOKIES_FILE=/etc/prismateams/yt-cookies.txt
 ```
 
-## Routen
-
-| Pfad | Beschreibung |
-|------|--------------|
-| `/media-downloader/` | UI |
-| `/media-downloader/download` | Start |
-| `/media-downloader/status/<job_id>` | Status |
+---
 
 ## Rechte & Hinweise
 
-- Modul: `module_media_downloader`  
-- Nur freigegebene / rechtlich zulässige Nutzung beachten  
-- Server braucht ausreichend Speicher und CPU (bei Server-Download)  
+- Modul: `module_media_downloader`
+- Nur freigegebene / rechtlich zulässige Nutzung beachten
+- Server braucht ausreichend Speicher und CPU (bei Server-Download)
 
 ---
 

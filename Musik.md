@@ -7,40 +7,67 @@
 <p align="center">
   <img src="https://img.shields.io/badge/modul-Musik-7c3aed?style=flat-square" alt="Musik">
   <img src="https://img.shields.io/badge/key-module__music-00bcd4?style=flat-square" alt="module_music">
-  <img src="https://img.shields.io/badge/neu-3.x-22c55e?style=flat-square" alt="Neu">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Einstellungen">Einstellungen</a></p>
 
 ---
 
-Songwünsche und Wiedergabe-Warteschlange – z. B. für Events und Parties.
+Musikwünsche, Warteschlange und öffentliche Wishlist-Seiten für Events.
 
-## Funktionen
+---
 
-- **Wunschliste** und **Queue**  
-- „Gespielt“-Historie  
-- Provider: Spotify, YouTube, Deezer, MusicBrainz (je nach Konfiguration/OAuth)  
-- **Öffentliche Wishlist** (`/music/wishlist`) inkl. QR/PDF für Gäste  
-- Live-Updates (SSE)  
-- Tokens verschlüsselt mit `MUSIC_ENCRYPTION_KEY`  
+## Wunschliste verwalten (intern)
 
-## Routen
+Das Modul hat drei Tabs:
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/music/` | Team-UI |
-| `/music/wishlist` | Öffentlich |
-| `/music/connect/*` | OAuth |
-| `/music/api/*` | API |
+| Tab | Beschreibung |
+|-----|--------------|
+| **Wunschliste** | Eingegangene Wünsche (noch nicht gespielt) |
+| **Warteschlange** | Als Nächstes zu spielende Lieder |
+| **Bereits gespielt** | Historie |
 
-## Admin
+### Wünsche bearbeiten
 
-**Einstellungen → Admin → Musik** – Provider, API-Keys, öffentliche Links.
+1. Lied in der Wunschliste auswählen
+2. Aktionen:
+   - **Als Nächstes** → an den Anfang der Queue
+   - **Ans Ende** → in die Queue einreihen
+   - **Als gespielt markieren** → in Historie
+3. Queue per Drag & Drop sortieren
+4. **Queue leeren** oder **Alles zurücksetzen**
+
+---
+
+## Öffentliche Musikwünsche
+
+Gäste können ohne Login Lieder wünschen:
+
+1. **Public URL Abrufen** (QR-Code oder Link)
+2. Link an Gäste verteilen (z. B. am Event)
+3. Gäste suchen Lieder über:
+   - **Spotify**
+   - **YouTube**
+   - **Deezer**
+   - **MusicBrainz**
+4. Lied zur Wunschliste hinzufügen
+5. Team sieht den Wunsch in der internen Wunschliste
+
+---
+
+## Admin-Einstellungen
+
+1. **Einstellungen → Admin → Musikmodul**
+2. Provider aktivieren/deaktivieren
+3. **OAuth-Verknüpfungen** unter Einstellungen → Verknüpfungen (Spotify, YouTube, …)
+
+---
 
 ## Rechte
 
-Modul: `module_music`.
+- Modul: `module_music`
+- Intern: alle Nutzer mit Modulzugriff
+- Öffentlich: nur Wunschfunktion über Public URL
 
 ---
 

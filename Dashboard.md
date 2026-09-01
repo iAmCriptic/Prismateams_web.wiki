@@ -13,36 +13,105 @@
 
 ---
 
-Zentrale Startseite nach dem Login mit Widgets und Schnellzugriff.
+Zentrale Startseite nach dem Login mit Widgets, Schnellzugriff und Einführungstour.
 
-## Funktionen
+---
 
-- Konfigurierbare **Widgets** (Termine, Chat, E-Mail, Dateien, Wiki, Kanban, Ausleihen, Buchungen, Kontakte, …)
-- **Schnellzugriff** auf freigeschaltete Module (per Drag & Drop anordnen)
-- Dashboard bearbeiten unter `/dashboard/edit`
-- **What's New** – Highlights pro Release (einmalig, Button „Neues“)
-- **Einführungstour** (Onboarding) – Kurztour über Einstellungen, Module und Widgets
-- Update-Banner für Admins
+## Dashboard-Aufbau
 
-## Onboarding
+Nach dem Login landest du auf dem Dashboard mit:
 
-Nach dem ersten Login oder über den Button **„Kurztour“**:
+- **Widgets** – konfigurierbare Informationskacheln
+- **Schnellzugriff** – angepinnte Module und Unterseiten
+- **Modul-Launcher** – 9-Punkte-Menü oben für alle Module
 
-1. Einstellungen (Profil, Darstellung, Sicherheit)  
-2. Modul-Launcher (9-Punkte-Menü)  
-3. Dashboard personalisieren (Widgets anordnen und hinzufügen)  
+---
+
+## Widgets
+
+### Verfügbare Widget-Typen
+
+| Widget | Zeigt |
+|--------|-------|
+| **Termine** | Nächste Kalender-Termine (Kalender wählbar) |
+| **Nachrichten** | Ungelesene Chats |
+| **E-Mails** | Letzte E-Mails (Postfach wählbar) |
+| **Dateien** | Zuletzt bearbeitete Dateien |
+| **Zugangsdaten** | Einträge oder nur Favoriten |
+| **Excalidraw** | Letzte Zeichnungen |
+| **Wiki** | Neueste Wiki-Seiten |
+| **Meine Wikis** | Wiki-Favoriten (bis 5) |
+| **Meine Ausleihen** | Aktive Inventar-Ausleihen mit Rückgabe-Button |
+| **Buchungen** | Ausstehende Buchungsanfragen |
+| **Kontakte** | Ausgewählte Kontakte (max. 5) |
+| **Kanban** | Aktivität auf ausgewählten Boards |
+
+### Widgets anordnen
+
+1. **Anordnen** klicken (Gäste können nicht bearbeiten)
+2. Widgets per **Drag & Drop** verschieben
+3. Größe anpassen (Raster-Layout)
+4. **Speichern**
+
+### Widget hinzufügen
+
+1. **Widget hinzufügen** klicken
+2. Typ wählen
+3. Ggf. konfigurieren (Kalender, Postfach, Boards, Kontakte, …)
+4. **Speichern**
+
+### Widget entfernen
+
+Im Bearbeitungsmodus: Widget schließen/entfernen → Speichern.
+
+---
+
+## Schnellzugriff
+
+1. Module oder Unterseiten anpinnen (z. B. Dateien, Chat, Bewertung-Rangliste)
+2. Erscheinen als Schnellzugriff-Kacheln auf dem Dashboard
+3. Reihenfolge per Drag & Drop anpassen
+
+---
+
+## Einführungstour (Onboarding)
+
+Nach dem ersten Login oder über **„Kurztour“**:
+
+1. **Einstellungen** – Profil, Darstellung, Sicherheit
+2. **Module** – 9-Punkte-Menü erklärt
+3. **Dashboard** – Widgets anordnen und hinzufügen
 
 Die Tour kann jederzeit erneut gestartet werden.
 
-## Rechte
+---
 
-- Alle eingeloggten Nutzer  
-- **Gäste:** keine Widgets, nur modulbasierter Zugriff  
-- Widget-Inhalt hängt am jeweiligen Modulzugriff ab  
+## „Neues“ (What's New)
+
+- Button **„Neues“** zeigt Highlights der aktuellen Version
+- Einmalig pro Release (Badge „!“ bis gelesen)
+- Pro Modul: was sich geändert hat
+
+---
+
+## Gast-Dashboard
+
+Gäste sehen:
+- **Keine Widgets**
+- Nur Modul-Launcher zu freigegebenen Bereichen
+- Kein Bearbeitungsmodus
+
+---
+
+## Admin-Banner
+
+Admins sehen ggf. ein Update-Banner bei neuen Versionen oder ausstehenden Migrationen.
+
+---
 
 ## API
 
-`GET /api/dashboard/stats` und weitere Dashboard-Routen unter `/api/dashboard/` – siehe [API](API).
+`GET /api/dashboard/stats` und weitere Routen unter `/api/dashboard/` – siehe [API](API).
 
 ---
 

@@ -7,34 +7,65 @@
 <p align="center">
   <img src="https://img.shields.io/badge/modul-Shortlinks-7c3aed?style=flat-square" alt="Shortlinks">
   <img src="https://img.shields.io/badge/key-module__shortlinks-00bcd4?style=flat-square" alt="module_shortlinks">
-  <img src="https://img.shields.io/badge/neu-3.x-22c55e?style=flat-square" alt="Neu">
 </p>
 
-<p align="center"><a href="Home">Home</a></p>
+<p align="center"><a href="Home">Home</a> · <a href="Dateiverwaltung">Dateien</a></p>
 
 ---
 
-URL-Verkürzer fürs Team mit optionalem Schutz.
+Kurzlinks erstellen, verwalten und teilen – mit optional Passwort und Klicklimit.
 
-## Funktionen
+---
 
-- Eigenes Kürzel oder Zufalls-Slug (3–64 Zeichen: Buchstaben, Zahlen, `-`, `_`)  
-- Ablaufdatum, Klick-Limit  
-- Optionaler **Passwortschutz**  
-- Filter & Sortierung (Status, Ablauf, Klicks)  
-- Redirect unter `/fw-<slug>`  
+## Kurzlink erstellen
 
-## Routen
+1. **URL-Shortener → Neu**
+2. Felder ausfüllen:
+   - **Ziel-URL** (Pflicht) – wohin der Link weiterleitet
+   - **Kürzel** (optional) – eigener Pfad statt Zufallsstring
+   - **Passwort** (optional) – Gate vor Weiterleitung
+   - **Ablaufdatum** (optional)
+   - **Max. Klicks** (optional)
+3. **Sichtbarkeit:** Privat · Team · Öffentlich
+4. **Erstellen** → Kurzlink kopieren
 
-| Pfad | Beschreibung |
-|------|--------------|
-| `/shortlinks` | Verwaltung |
-| `/shortlinks/create` | Neu |
-| `/fw-<slug>` | Weiterleitung |
+---
+
+## Kurzlinks verwalten
+
+In der Übersicht:
+
+| Aktion | Beschreibung |
+|--------|--------------|
+| **Kopieren** | Kurzlink in Zwischenablage |
+| **Bearbeiten** | Ziel, Passwort, Ablauf ändern |
+| **Deaktivieren** | Link stoppt Weiterleitung |
+| **Löschen** | Link entfernen |
+
+**Filter:** Aktiv/Inaktiv, mit/ohne Passwort, abgelaufen, nach Klicks sortieren
+
+---
+
+## Kurzlink nutzen (Empfänger)
+
+1. Kurzlink öffnen
+2. Ggf. **Passwort eingeben**
+3. Automatische **Weiterleitung** zur Ziel-URL
+4. Bei abgelaufenem Link oder Klicklimit: Fehlermeldung
+
+---
+
+## Verknüpfung mit Dateien
+
+Shortlinks können an **Datei-Freigaben** angebunden werden – praktisch für lange Share-URLs.
+
+---
 
 ## Rechte
 
-Modul: `module_shortlinks`.
+- Modul: `module_shortlinks`
+- Eigene Links: volle Kontrolle
+- Team/öffentliche Links: je nach Sichtbarkeit
 
 ---
 
