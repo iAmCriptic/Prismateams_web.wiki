@@ -5,7 +5,7 @@
 <h1 align="center">Deployment</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.1-7c3aed?style=flat-square" alt="Version 3.0.1">
+  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="Version 3.3.0">
   <img src="https://img.shields.io/badge/Gunicorn-Nginx-009639?style=flat-square" alt="Gunicorn Nginx">
 </p>
 
@@ -63,7 +63,7 @@ TLS: Certbot (`python3-certbot-nginx`). Dann `SESSION_COOKIE_SECURE=True`.
 1. Backup DB + `uploads/`  
 2. `git fetch` + Reset/Pull auf gewünschten Branch  
 3. `pip install -r requirements.txt` im venv  
-4. Bei Versionswechsel: Migrationen in `migrations/` (siehe `docs/WARTUNG.md`)  
+4. Bei Versionswechsel: Migrationen in `migrations/` (z. B. `migrate_to_3_3_*.py`; siehe `docs/WARTUNG.md`)  
 5. `systemctl restart teamportal`  
 
 ## Backups
@@ -77,5 +77,5 @@ Admin-Backup-Funktionen können ergänzend existieren – nicht als einziges Bac
 ---
 
 <p align="center">
-  <sub>Prismateams 3.0.1</sub>
+  <sub>Prismateams 3.3.0</sub>
 </p>

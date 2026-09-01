@@ -19,6 +19,8 @@ Verschlüsselte Passwort- und Zugangsdatenverwaltung für das Team.
 
 - Einträge mit Benutzername, Passwort, URL, Notizen  
 - Ordnerstruktur und **Favoriten**  
+- Provider-Badges und verbesserte Suche  
+- Kontextmenüs für schnelle Aktionen  
 - Speicherung mit **Fernet** (`CREDENTIAL_ENCRYPTION_KEY`)  
 - Passwort anzeigen / kopieren  
 - Favicon-Erkennung für URLs  
@@ -32,4 +34,4 @@ Ohne gültigen Encryption-Key in `.env` funktioniert das Modul nicht zuverlässi
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

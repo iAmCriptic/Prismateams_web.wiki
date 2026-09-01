@@ -5,7 +5,7 @@
 <h1 align="center">Einrichtung</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.1-7c3aed?style=flat-square" alt="Version 3.0.1">
+  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="Version 3.3.0">
   <img src="https://img.shields.io/badge/Setup-Assistent-00bcd4?style=flat-square" alt="Setup">
 </p>
 
@@ -38,9 +38,11 @@ Danach: als Admin unter **Einstellungen → Admin** Module, Rechte und Integrati
 | `MUSIC_ENCRYPTION_KEY` | Musik-OAuth-Tokens |
 | `TOTP_ENCRYPTION_KEY` | 2FA-Secrets |
 | `VAPID_*` | Web Push |
+| `WEBAUTHN_RP_ID` | Optional: Hostname für Passkeys |
 | `MAIL_*` / `IMAP_*` | Team-Mail |
 | `REDIS_*` | Multi-Worker / Socket.IO |
 | `ONLYOFFICE_*` | Dokumenteneditor |
+| `FILE_CONVERTER_*` | Dateikonverter (Retention, Parallelität) |
 | `TIMEZONE` | z. B. `Europe/Berlin` |
 
 Vorlage: `docs/env.example`.
@@ -61,9 +63,13 @@ Vorlage: `docs/env.example`.
 | `module_manuals` | Anleitungen |
 | `module_inventory` | Inventar |
 | `module_wiki` | Wiki |
+| `module_kanban` | Kanban |
+| `module_excalidraw` | Excalidraw |
+| `module_surveys` | Umfragen |
 | `module_booking` | Buchungen |
 | `module_music` | Musik |
 | `module_media_downloader` | Media Downloader |
+| `module_file_converter` | Dateikonverter |
 | `module_assessment` | Bewertung |
 | `module_shortlinks` | Kurzlinks |
 
@@ -73,16 +79,16 @@ Fehlender Eintrag = standardmäßig **aktiviert**. Pro Nutzer zusätzlich **Modu
 
 - Neue Nutzer: Registrierung (falls freigeschaltet) oder Admin-Anlage  
 - Freischaltung / Modulrechte im Admin-Bereich  
-- **Gast-Accounts**: zeitlich begrenzt, kein E-Mail-/Zugangsdaten-Modul; optionale Shares für Chat/Dateien  
+- **Gast-Accounts**: zeitlich begrenzt, kein E-Mail-/Zugangsdaten-/Passkey-Modul; optionale Shares für Chat/Dateien  
 
 ## Empfohlene Admin-Schritte
 
-1. Darstellung & Portal-Name prüfen  
+1. Darstellung & Portal-Name prüfen (ggf. Auth-Branding)  
 2. Module nach Bedarf abschalten  
 3. Standard-Modulrollen für neue Nutzer setzen  
 4. E-Mail-Berechtigungen (Lesen/Senden)  
 5. Push/VAPID testen  
-6. 2FA für Admins aktivieren → [Sicherheit](Sicherheit)  
+6. 2FA und/oder Passkeys für Admins aktivieren → [Sicherheit](Sicherheit)  
 7. Optional: Kalender Multi-Mode, Datei-Quotas, Booking-Formulare, Musik-Provider  
 
 Weiter: [Einstellungen](Einstellungen) · [Deployment](Deployment).
@@ -90,5 +96,5 @@ Weiter: [Einstellungen](Einstellungen) · [Deployment](Deployment).
 ---
 
 <p align="center">
-  <sub>Prismateams 3.0.1</sub>
+  <sub>Prismateams 3.3.0</sub>
 </p>

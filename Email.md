@@ -20,6 +20,8 @@ Zentraler Team-Posteingang über IMAP/SMTP.
 - Ordnerbaum, Suche, Entwürfe  
 - Lesen, Antworten, Weiterleiten  
 - Anhänge, Lesezustand, Druckansicht  
+- **Multi-Postfächer** – mehrere Mailboxen parallel (z. B. Team + privates Gmail)  
+- Google OAuth – privates Gmail-Postfach bei Verknüpfung  
 - Hintergrund-Sync (Leader-Lock bei Multi-Instanz)  
 - **Berechtigungen** pro Nutzer: Lesen / Senden  
 
@@ -40,4 +42,4 @@ Ungelesen-Zähler u. a. über `/api/email/unread-count`.
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

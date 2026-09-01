@@ -48,4 +48,4 @@ Cloud-Speicher mit Ordnern, Freigaben und optionalem Office-Editor.
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

@@ -19,7 +19,8 @@ Internes Team-Wiki mit Markdown – nicht zu verwechseln mit diesem GitHub-Wiki.
 
 - Seiten erstellen / bearbeiten (Markdown)  
 - Slugs, Kategorien, Tags, Suche  
-- **Versionierung** / Historie  
+- Sichtbarkeit: **privat**, **Team** oder **öffentlich**  
+- **Versionierung** / Historie (max. 3 Versionen)  
 - Favoriten  
 - **Kommentare** mit Mentions (gemeinsames Kommentar-System wie bei Dateien)  
 
@@ -38,4 +39,4 @@ Modul: `module_wiki`.
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

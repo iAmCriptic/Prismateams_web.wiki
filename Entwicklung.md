@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/dev-Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask">
-  <img src="https://img.shields.io/badge/version-3.0.1-7c3aed?style=flat-square" alt="3.0.1">
+  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="3.3.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="API">API</a> · <a href="Installation">Installation</a></p>
@@ -42,9 +42,11 @@ Siehe [Installation](Installation) – Dev-Abschnitt. `.env` aus `docs/env.examp
 
 - Feature-Module als Flask-Blueprints unter `app/blueprints/`  
 - Modulzugriff: `@check_module_access('module_…')` bzw. `has_module_access`  
+- Sichtbarkeit: `module_visibility.py` (privat / Team / öffentlich)  
 - Zentrale REST-API unter `app/blueprints/api_modules/`  
 - i18n über `app/utils/i18n.py`  
-- Version: `ABOUT_RELEASE_VERSION` in `config.py` (`v3.0.1`)  
+- Modul-UI: Pill-Design (`module-ui.css`), orientiert am Dateien-Modul  
+- Version: `ABOUT_RELEASE_VERSION` in `config.py` (`v3.3.0`)  
 
 ## Beitragen
 
@@ -57,4 +59,4 @@ Lizenz: **Non-Commercial Share-Alike** – siehe `LICENSE` im Repo.
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

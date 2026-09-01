@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/API-%2Fapi%2F-7c3aed?style=flat-square" alt="API">
-  <img src="https://img.shields.io/badge/version-3.0.1-00bcd4?style=flat-square" alt="3.0.1">
+  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Entwicklung">Entwicklung</a> · <a href="Sicherheit">Sicherheit</a></p>
@@ -27,6 +27,7 @@ Ausführlich im Repo: `docs/API_Übersicht.md`, `docs/API_AUTH.md`.
 |---------|------------|
 | Session | Browser nach Web-Login |
 | Bearer-Token | Apps / Skripte (`return_token: true` beim Login) |
+| Passkey | Web-Login über Browser (kein API-Token; Session-basiert) |
 
 ### `POST /api/auth/login`
 
@@ -46,6 +47,8 @@ Ausführlich im Repo: `docs/API_Übersicht.md`, `docs/API_AUTH.md`.
 
 Weitere Auth-Routen: `/api/auth/logout`, `/api/auth/verify-token`.
 
+Passkey-Login läuft über Web-Routen (`/auth/passkey/login/*`) – siehe [Sicherheit](Sicherheit).
+
 ## Wichtige Endpunkt-Gruppen
 
 | Bereich | Beispiele |
@@ -55,10 +58,11 @@ Weitere Auth-Routen: `/api/auth/logout`, `/api/auth/verify-token`.
 | Chat | `/api/chats`, Messages, Pin, Poll, Calendar-RSVP |
 | Kalender | `/api/events`, Upcoming-Count |
 | Dateien | `/api/files`, `/api/folders`, Share, Dropbox |
+| Kanban | Board-APIs unter `/kanban/` (JSON) |
 | Notifications | Pending, Mark-read, Settings |
 | Push | VAPID-Key, Subscribe, Test |
 
-Viele Module (Inventar, Wiki, Booking, Assessment, Musik, …) nutzen zusätzlich eigene Blueprint-Pfade.
+Viele Module (Inventar, Wiki, Booking, Assessment, Musik, Umfragen, …) nutzen zusätzlich eigene Blueprint-Pfade.
 
 ## WebSocket
 
@@ -92,4 +96,4 @@ curl -s https://portal.example.com/api/users/me \
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

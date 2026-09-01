@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/FAQ-Q%26A-7c3aed?style=flat-square" alt="Q&A">
-  <img src="https://img.shields.io/badge/version-3.0.1-00bcd4?style=flat-square" alt="3.0.1">
+  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Troubleshooting">Troubleshooting</a></p>
@@ -15,7 +15,7 @@
 
 ### Welche Version dokumentiert dieses Wiki?
 
-**3.0.1** – Stand Juli 2026. Ältere Wiki-Inhalte (v1.x) sind ersetzt.
+**3.3.0** – Stand September 2026. Ältere Wiki-Inhalte (v1.x / 3.3.0) sind ersetzt.
 
 ### Brauche ich OnlyOffice?
 
@@ -23,7 +23,11 @@ Nein. Optional für Office-Dokumente im Browser. Siehe [Installation-OnlyOffice]
 
 ### Was ist mit Canvas / Excalidraw?
 
-Canvas ist entfernt. Excalidraw nur Config-Platzhalter. Siehe [Canvas](Canvas).
+Canvas wurde entfernt. **Excalidraw** ist das Nachfolge-Modul für Zeichnungen und Whiteboards. Siehe [Excalidraw](Excalidraw) und [Canvas](Canvas).
+
+### Was sind Passkeys?
+
+Passwortlose Anmeldung per WebAuthn (Fingerabdruck, Face ID, Sicherheitsschlüssel). Registrierung unter Einstellungen → Sicherheit. Erfordert HTTPS (lokal: `localhost`, nicht `127.0.0.1`). Siehe [Sicherheit](Sicherheit).
 
 ### Wie schalte ich Module ab?
 
@@ -31,7 +35,7 @@ Admin → Module (`module_*`-Keys). Siehe [Einrichtung](Einrichtung).
 
 ### Können Gäste alles nutzen?
 
-Nein. Kein E-Mail-/Zugangsdaten-Modul; Chat/Dateien nur mit Freigabe; sonst Whitelist.
+Nein. Kein E-Mail-/Zugangsdaten-/Passkey-Modul; Chat/Dateien nur mit Freigabe; sonst Whitelist.
 
 ### Wie authentifiziere ich eine mobile App?
 
@@ -53,5 +57,5 @@ Non-Commercial Share-Alike – interne Nutzung ok, Weitervertrieb als Produkt/Se
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="" width="40"><br>
-  <sub>Prismateams 3.0.1</sub>
+  <sub>Prismateams 3.3.0</sub>
 </p>

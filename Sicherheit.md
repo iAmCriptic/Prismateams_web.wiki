@@ -5,8 +5,8 @@
 <h1 align="center">Sicherheit</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/security-2FA%20%7C%20Argon2%20%7C%20Fernet-7c3aed?style=flat-square" alt="Security">
-  <img src="https://img.shields.io/badge/version-3.0.1-00bcd4?style=flat-square" alt="3.0.1">
+  <img src="https://img.shields.io/badge/security-2FA%20%7C%20Passkeys%20%7C%20Argon2-7c3aed?style=flat-square" alt="Security">
+  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Einstellungen">Einstellungen</a> · <a href="API">API</a></p>
@@ -17,9 +17,24 @@
 
 - Passwort-Hashing: **Argon2**  
 - Optionale **2FA (TOTP)** unter Einstellungen → Sicherheit  
+- **Passkeys (WebAuthn)** – passwortloser Login oder alternative 2FA-Bestätigung  
 - Session-Cookies; in Produktion hinter HTTPS `SESSION_COOKIE_SECURE=True`  
 - API-Login mit Rate-Limit und optionalem Account-Lock (`423`)  
-- **Session-Tracking** / Bot-Schutz (reCAPTCHA / Turnstile je nach Konfiguration)  
+- **Session-Tracking** / Geräteübersicht – andere Geräte abmelden  
+- Bot-Schutz (reCAPTCHA / Turnstile je nach Konfiguration)  
+- Optional: **Google OAuth** für Login und Registrierung  
+
+## Passkeys (WebAuthn)
+
+| Thema | Details |
+|-------|---------|
+| Registrierung | Einstellungen → Sicherheit → Passkey hinzufügen |
+| Login | Auf der Login-Seite oder im 2FA-Schritt |
+| Voraussetzung | HTTPS in Produktion; lokal nur `localhost` (nicht `127.0.0.1`) |
+| Gäste | Passkeys nicht verfügbar |
+| Env | Optional `WEBAUTHN_RP_ID=portal.example.com` (Hostname ohne Port) |
+
+Beim Löschen eines Passkeys ist die Passwort-Bestätigung erforderlich.
 
 ## Verschlüsselung
 
@@ -38,6 +53,7 @@ Keys nie committen; bei Wechsel von Fernet-Keys sind bestehende Ciphertexte unle
 - Admin vs. User vs. Gast  
 - Modulrechte (`UserModuleRole`)  
 - E-Mail Lese-/Senderechte  
+- Sichtbarkeitsmodell (privat / Team / öffentlich) in vielen Modulen  
 - Öffentliche Shares nur mit bewussten Token-Links  
 
 ## Betrieb
@@ -55,4 +71,4 @@ Schulprojekt: keine Garantie für Fehlerfreiheit oder Absicherung gegen gezielte
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

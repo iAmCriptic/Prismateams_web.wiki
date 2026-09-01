@@ -14,11 +14,12 @@
 
 ---
 
-Medien-Downloads (z. B. YouTube) über **yt-dlp** und **FFmpeg** – optional.
+Medien-Downloads (z. B. YouTube) – optional über **yt-dlp** / **FFmpeg** oder **clientseitig im Browser**.
 
 ## Funktionen
 
 - Einzelvideos, Batches, Playlists  
+- **Clientseitiger Download** – läuft auch in Rechenzentren ohne Server-yt-dlp  
 - Job-Queue mit Statusanzeige  
 - Retention (`MEDIA_DOWNLOADER_RETENTION_HOURS`)  
 - Parallelität (`MEDIA_DOWNLOADER_MAX_CONCURRENT`)  
@@ -46,8 +47,8 @@ FFMPEG_PATH=
 
 - Modul: `module_media_downloader`  
 - Nur freigegebene / rechtlich zulässige Nutzung beachten  
-- Server braucht ausreichend Speicher und CPU  
+- Server braucht ausreichend Speicher und CPU (bei Server-Download)  
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>

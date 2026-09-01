@@ -46,4 +46,4 @@ Modul: `module_inventory`.
 
 ---
 
-<p align="center"><sub>Prismateams 3.0.1</sub></p>
+<p align="center"><sub>Prismateams 3.3.0</sub></p>
