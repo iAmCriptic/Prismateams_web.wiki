@@ -131,8 +131,31 @@ Für Portal-Nutzer innerhalb des Systems:
 
 - Private Ordner ein/aus
 - Sharing, Dropbox-Mode
+- **WebDAV / Explorer-Zugriff** ein/aus
 - Max. Dateigröße, Speicherquota pro Nutzer
 - OnlyOffice-Integration
+
+---
+
+## WebDAV (Windows Explorer)
+
+Ablage unter **`/webdav`** als Netzlaufwerk. Details: `docs/WEBDAV.md`.
+
+| Voraussetzung | Hinweis |
+|---------------|---------|
+| HTTPS | Von Windows für Basic Auth oft nötig |
+| Admin-Schalter | Datei-Einstellungen → WebDAV aktiv |
+| Nginx | Location `/webdav` (Installer bzw. Doku) |
+| Login | Portal-E-Mail + Passwort (**kein** 2FA-Schritt) |
+| Gäste | ausgeschlossen |
+
+Struktur im Explorer: `Private` · `Public` · `Teams/<Name>`.
+
+---
+
+## Cloud-Import
+
+Unter Einstellungen (wo freigeschaltet): Verbindungen zu **Google Drive** oder **Nextcloud** herstellen und Dateien ins Portal importieren. OAuth-Callbacks liegen unter den Cloud-Import-Routen.
 
 ---
 
@@ -148,4 +171,4 @@ Für Portal-Nutzer innerhalb des Systems:
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

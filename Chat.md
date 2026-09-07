@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/key-module__chat-00bcd4?style=flat-square" alt="module_chat">
 </p>
 
-<p align="center"><a href="Home">Home</a> · <a href="Einstellungen">Einstellungen</a></p>
+<p align="center"><a href="Home">Home</a> · <a href="Meetings">Meetings</a> · <a href="Einstellungen">Einstellungen</a></p>
 
 ---
 
@@ -95,6 +95,18 @@ Termin aus dem Kalender verknüpfen → Empfänger sehen den Termin mit Zusage-S
 
 ---
 
+## Meeting aus dem Chat
+
+Wenn [Meetings](Meetings) aktiv und MiroTalk konfiguriert ist:
+
+1. Im Chat das Meeting-Symbol / **Meeting starten** nutzen
+2. Alle Chat-Mitglieder werden eingeladen (Zugangsmodus Einladung)
+3. Im Chat erscheint eine Meeting-Karte mit Beitrittslink
+
+Ohne Meetings-Runtime bleibt die Aktion ausgeblendet.
+
+---
+
 ## Push-Benachrichtigungen
 
 1. **Einstellungen → Benachrichtigungen** → Push aktivieren
@@ -122,4 +134,4 @@ Neue Nachrichten lösen Push an andere Mitglieder aus – auch bei geschlossenem
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

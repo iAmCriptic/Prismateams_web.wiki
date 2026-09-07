@@ -5,7 +5,7 @@
 <h1 align="center">Installation</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="Version 3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-7c3aed?style=flat-square" alt="Version 3.4.0">
   <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Ubuntu-24.04%2F26.04-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu">
 </p>
@@ -124,5 +124,5 @@ Ausführlich: `docs/INSTALLATION.md`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="" width="40"><br>
-  <sub>Prismateams 3.3.0</sub>
+  <sub>Prismateams 3.4.0</sub>
 </p>

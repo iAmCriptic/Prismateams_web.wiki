@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/security-2FA%20%7C%20Passkeys%20%7C%20Argon2-7c3aed?style=flat-square" alt="Security">
-  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-00bcd4?style=flat-square" alt="3.4.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Einstellungen">Einstellungen</a> · <a href="API">API</a></p>
@@ -23,6 +23,7 @@
 - **Session-Tracking** / Geräteübersicht – andere Geräte abmelden  
 - Bot-Schutz (reCAPTCHA / Turnstile je nach Konfiguration)  
 - Optional: **Google OAuth** für Login und Registrierung  
+- Passwort-Reset- und 2FA-Recovery-Codes werden **gehasht** gespeichert (nicht im Klartext)
 
 ## Passkeys (WebAuthn)
 
@@ -36,12 +37,19 @@
 
 Beim Löschen eines Passkeys ist die Passwort-Bestätigung erforderlich.
 
+## API-Tokens (ab 3.4.1)
+
+- Tokens werden als **SHA-256-Hash** in der DB gespeichert (`token_prefix` zur Anzeige)
+- Klartext nur einmal bei Erstellung sichtbar
+- Auth: `Authorization: Bearer <token>` – siehe [API](API)
+
 ## Verschlüsselung
 
 | Key | Zweck |
 |-----|--------|
 | `SECRET_KEY` | Sessions / Signierung |
 | `CREDENTIAL_ENCRYPTION_KEY` | Zugangsdaten |
+| `MAILBOX_ENCRYPTION_KEY` | Postfach-Credentials |
 | `MUSIC_ENCRYPTION_KEY` | Musik-OAuth |
 | `TOTP_ENCRYPTION_KEY` | 2FA-Secrets |
 | `VAPID_*` | Web Push |
@@ -55,6 +63,7 @@ Keys nie committen; bei Wechsel von Fernet-Keys sind bestehende Ciphertexte unle
 - E-Mail Lese-/Senderechte  
 - Sichtbarkeitsmodell (privat / Team / öffentlich) in vielen Modulen  
 - Öffentliche Shares nur mit bewussten Token-Links  
+- **WebDAV:** nur E-Mail + Passwort (kein 2FA-Schritt) – siehe [Dateiverwaltung](Dateiverwaltung)
 
 ## Betrieb
 
@@ -63,6 +72,7 @@ Keys nie committen; bei Wechsel von Fernet-Keys sind bestehende Ciphertexte unle
 - Regelmäßige Backups  
 - Redis für Rate-Limits bei Multi-Worker  
 - OnlyOffice JWT-Secret geheim halten  
+- MiroTalk-API-Key / Host-Passwort geheim halten  
 - Media-Downloader / Cookies-Dateien mit restriktiven Rechten (`chmod 600`)  
 
 ## Disclaimer
@@ -71,4 +81,4 @@ Schulprojekt: keine Garantie für Fehlerfreiheit oder Absicherung gegen gezielte
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

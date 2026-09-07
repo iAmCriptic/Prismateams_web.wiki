@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-ersetzt-durch%20Excalidraw-f59e0b?style=flat-square" alt="Ersetzt">
-  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-7c3aed?style=flat-square" alt="3.4.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Excalidraw">Excalidraw</a> · <a href="Dateiverwaltung">Dateien</a></p>
@@ -29,4 +29,4 @@ Für Zeichnungen und Whiteboards → [Excalidraw](Excalidraw).
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

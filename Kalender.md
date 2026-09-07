@@ -108,4 +108,4 @@ Anstehende Termine können Push- und In-App-Benachrichtigungen auslösen (Einste
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

@@ -70,8 +70,9 @@ Mengenartikel haben **Gesamtbestand** und **verfügbarer Bestand**. Bei Ausleihe
 
 1. Artikel in der Bestandsliste öffnen → **Bearbeiten**
 2. Alle Felder inkl. Status, Barcode und DGUV änderbar
-3. **Dokumente** anhängen: Handbuch, Datenblatt, Rechnung, Garantie (auch Verknüpfung mit Anleitungs-Modul)
-4. Asset kann in Kabel umgewandelt werden (optional ähnliche Assets zusammenführen)
+3. **Eigentümer / Owner** setzen (Portal-Nutzer und/oder freies Label) – ab 3.4.5
+4. **Dokumente** anhängen: Handbuch, Datenblatt, Rechnung, Garantie (auch Verknüpfung mit Anleitungs-Modul)
+5. Asset kann in Kabel umgewandelt werden (optional ähnliche Assets zusammenführen)
 
 ### Ordner
 
@@ -296,4 +297,4 @@ KPIs, Verfügbarkeitsquote, Diagramme nach Kategorie/Status, Top-10 Ausleihen, 1
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

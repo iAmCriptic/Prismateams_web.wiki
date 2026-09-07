@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/dev-Flask-000000?style=flat-square&logo=flask&logoColor=white" alt="Flask">
-  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-7c3aed?style=flat-square" alt="3.4.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="API">API</a> · <a href="Installation">Installation</a></p>
@@ -25,9 +25,10 @@ Prismateams_web/
 │   ├── templates/
 │   ├── tasks/
 │   └── utils/
-├── docs/                 # Install, API, Wartung, env.example
-├── migrations/
+├── docs/                 # Install, API, Wartung, WebDAV, env.example
+├── migrations/           # migrate_to_3_3_* … migrate_to_3_4_5
 ├── scripts/              # install_ubuntu.sh, Key-Generatoren
+├── Wiki/                 # Lokaler Clone dieses GitHub-Wikis
 ├── app.py                # Dev
 ├── wsgi.py               # Produktion
 ├── config.py
@@ -40,13 +41,14 @@ Siehe [Installation](Installation) – Dev-Abschnitt. `.env` aus `docs/env.examp
 
 ## Konventionen
 
-- Feature-Module als Flask-Blueprints unter `app/blueprints/`  
+- Feature-Module als Flask-Blueprints unter `app/blueprints/` (u. a. `protocols.py`, `meetings.py`)  
 - Modulzugriff: `@check_module_access('module_…')` bzw. `has_module_access`  
 - Sichtbarkeit: `module_visibility.py` (privat / Team / öffentlich)  
 - Zentrale REST-API unter `app/blueprints/api_modules/`  
 - i18n über `app/utils/i18n.py`  
-- Modul-UI: Pill-Design (`module-ui.css`), orientiert am Dateien-Modul  
-- Version: `ABOUT_RELEASE_VERSION` in `config.py` (`v3.3.0`)  
+- Modul-UI: Pill-Design (`module-ui.css` + Shared Packs), orientiert am Dateien-Modul  
+- Version: `ABOUT_RELEASE_VERSION` in `config.py` (`v3.4.0`)  
+- Meetings: Runtime-Check `meetings_runtime_ready()` (Flag + MiroTalk)  
 
 ## Beitragen
 
@@ -59,4 +61,4 @@ Lizenz: **Non-Commercial Share-Alike** – siehe `LICENSE` im Repo.
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

@@ -93,4 +93,4 @@ Internes Team-Wiki mit Markdown – nicht zu verwechseln mit diesem GitHub-Wiki.
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

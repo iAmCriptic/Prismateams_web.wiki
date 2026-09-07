@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/modul-Dashboard-7c3aed?style=flat-square" alt="Dashboard">
-  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-00bcd4?style=flat-square" alt="3.4.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Einstellungen">Einstellungen</a></p>
@@ -115,4 +115,4 @@ Admins sehen ggf. ein Update-Banner bei neuen Versionen oder ausstehenden Migrat
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

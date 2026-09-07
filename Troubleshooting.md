@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/help-Troubleshooting-7c3aed?style=flat-square" alt="Troubleshooting">
-  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-00bcd4?style=flat-square" alt="3.4.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Deployment">Deployment</a> · <a href="Q&A">Q&A</a></p>
@@ -60,4 +60,4 @@ Hilfe: [GitHub Issues](https://github.com/iAmCriptic/Prismateams_web/issues).
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

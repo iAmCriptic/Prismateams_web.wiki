@@ -5,7 +5,7 @@
 <h1 align="center">Einrichtung</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="Version 3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-7c3aed?style=flat-square" alt="Version 3.4.0">
   <img src="https://img.shields.io/badge/Setup-Assistent-00bcd4?style=flat-square" alt="Setup">
 </p>
 
@@ -35,6 +35,7 @@ Danach: als Admin unter **Einstellungen → Admin** Module, Rechte und Integrati
 | `DATABASE_URI` | DB-Verbindung |
 | `SESSION_COOKIE_SECURE` | `True` nur hinter HTTPS |
 | `CREDENTIAL_ENCRYPTION_KEY` | Zugangsdaten (Fernet) |
+| `MAILBOX_ENCRYPTION_KEY` | Postfach-Passwörter / Tokens |
 | `MUSIC_ENCRYPTION_KEY` | Musik-OAuth-Tokens |
 | `TOTP_ENCRYPTION_KEY` | 2FA-Secrets |
 | `VAPID_*` | Web Push |
@@ -43,6 +44,7 @@ Danach: als Admin unter **Einstellungen → Admin** Module, Rechte und Integrati
 | `REDIS_*` | Multi-Worker / Socket.IO |
 | `ONLYOFFICE_*` | Dokumenteneditor |
 | `FILE_CONVERTER_*` | Dateikonverter (Retention, Parallelität) |
+| `MIROTALK_*` | Video-Meetings (siehe [Meetings](Meetings)) |
 | `TIMEZONE` | z. B. `Europe/Berlin` |
 
 Vorlage: `docs/env.example`.
@@ -66,14 +68,18 @@ Vorlage: `docs/env.example`.
 | `module_kanban` | Kanban |
 | `module_excalidraw` | Excalidraw |
 | `module_surveys` | Umfragen |
+| `module_protocols` | Protokollführung |
 | `module_booking` | Buchungen |
 | `module_music` | Musik |
 | `module_media_downloader` | Media Downloader |
 | `module_file_converter` | Dateikonverter |
 | `module_assessment` | Bewertung |
 | `module_shortlinks` | Kurzlinks |
+| `module_meetings` | Meetings (braucht zusätzlich MiroTalk) |
 
 Fehlender Eintrag = standardmäßig **aktiviert**. Pro Nutzer zusätzlich **Modulrollen** (und für Gäste eine Whitelist).
+
+**Meetings:** Flag allein reicht nicht – `MIROTALK_*` muss gesetzt und erreichbar sein, sonst bleibt das Modul ausgeblendet.
 
 ## Benutzer & Gäste
 
@@ -89,12 +95,12 @@ Fehlender Eintrag = standardmäßig **aktiviert**. Pro Nutzer zusätzlich **Modu
 4. E-Mail-Berechtigungen (Lesen/Senden)  
 5. Push/VAPID testen  
 6. 2FA und/oder Passkeys für Admins aktivieren → [Sicherheit](Sicherheit)  
-7. Optional: Kalender Multi-Mode, Datei-Quotas, Booking-Formulare, Musik-Provider  
+7. Optional: Kalender Multi-Mode, Datei-Quotas / WebDAV, Booking-Formulare, Musik-Provider, MiroTalk  
 
 Weiter: [Einstellungen](Einstellungen) · [Deployment](Deployment).
 
 ---
 
 <p align="center">
-  <sub>Prismateams 3.3.0</sub>
+  <sub>Prismateams 3.4.0</sub>
 </p>

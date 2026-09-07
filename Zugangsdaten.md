@@ -90,4 +90,4 @@ Beim Anlegen/Bearbeiten die Sichtbarkeit wählen.
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

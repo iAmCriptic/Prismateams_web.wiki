@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/API-%2Fapi%2F-7c3aed?style=flat-square" alt="API">
-  <img src="https://img.shields.io/badge/version-3.3.0-00bcd4?style=flat-square" alt="3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-00bcd4?style=flat-square" alt="3.4.0">
 </p>
 
 <p align="center"><a href="Home">Home</a> · <a href="Entwicklung">Entwicklung</a> · <a href="Sicherheit">Sicherheit</a></p>
@@ -26,8 +26,14 @@ Ausführlich im Repo: `docs/API_Übersicht.md`, `docs/API_AUTH.md`.
 | Methode | Verwendung |
 |---------|------------|
 | Session | Browser nach Web-Login |
-| Bearer-Token | Apps / Skripte (`return_token: true` beim Login) |
+| Bearer-Token | Apps / Skripte (`return_token: true` beim Login oder API-Token in Einstellungen) |
 | Passkey | Web-Login über Browser (kein API-Token; Session-basiert) |
+
+### API-Tokens (3.4.1+)
+
+- In der DB nur **SHA-256-Hash** + kurzer `token_prefix`
+- Klartext einmalig bei Erstellung notieren
+- Alte Klartext-Tokens werden durch Migration gehasht
 
 ### `POST /api/auth/login`
 
@@ -58,11 +64,12 @@ Passkey-Login läuft über Web-Routen (`/auth/passkey/login/*`) – siehe [Siche
 | Chat | `/api/chats`, Messages, Pin, Poll, Calendar-RSVP |
 | Kalender | `/api/events`, Upcoming-Count |
 | Dateien | `/api/files`, `/api/folders`, Share, Dropbox |
+| Inventar | UI + REST unter `/inventory/` und `/inventory/api` (vnext: Stock, Wartung, Sessions) |
 | Kanban | Board-APIs unter `/kanban/` (JSON) |
 | Notifications | Pending, Mark-read, Settings |
 | Push | VAPID-Key, Subscribe, Test |
 
-Viele Module (Inventar, Wiki, Booking, Assessment, Musik, Umfragen, …) nutzen zusätzlich eigene Blueprint-Pfade.
+Viele Module (Wiki, Booking, Assessment, Musik, Umfragen, Protokolle, Meetings, …) nutzen zusätzlich eigene Blueprint-Pfade.
 
 ## WebSocket
 
@@ -96,4 +103,4 @@ curl -s https://portal.example.com/api/users/me \
 
 ---
 
-<p align="center"><sub>Prismateams 3.3.0</sub></p>
+<p align="center"><sub>Prismateams 3.4.0</sub></p>

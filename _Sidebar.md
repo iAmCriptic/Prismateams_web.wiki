@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/iAmCriptic/Prismateams_web/main/app/static/img/logo.png" alt="Logo" width="72">
 </p>
 
-**[Prismateams 3.3.0](Home)**
+**[Prismateams 3.4.0](Home)**
 
 ---
 
@@ -27,12 +27,14 @@
 - [Kanban](Kanban)
 - [Excalidraw](Excalidraw)
 - [Umfragen](Umfragen)
+- [Protokollführung](Protokollführung)
 - [Buchungen](Buchungen)
 - [Musik](Musik)
 - [Shortlinks](Shortlinks)
 - [Media Downloader](Media-Downloader)
 - [Dateikonverter](Dateikonverter)
 - [Bewertung](Bewertung)
+- [Meetings](Meetings)
 - [Einstellungen](Einstellungen)
 
 ### Technik

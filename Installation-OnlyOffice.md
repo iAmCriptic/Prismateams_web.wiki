@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/optional-OnlyOffice-00bcd4?style=flat-square" alt="Optional">
-  <img src="https://img.shields.io/badge/version-3.3.0-7c3aed?style=flat-square" alt="Version 3.3.0">
+  <img src="https://img.shields.io/badge/version-3.4.0-7c3aed?style=flat-square" alt="Version 3.4.0">
 </p>
 
 <p align="center">
@@ -62,5 +62,5 @@ Optionalen Nginx-`location`-Block entfernen und Portal neu starten.
 ---
 
 <p align="center">
-  <sub>Prismateams 3.3.0 · OnlyOffice optional</sub>
+  <sub>Prismateams 3.4.0 · OnlyOffice optional</sub>
 </p>
