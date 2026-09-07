@@ -70,7 +70,9 @@ TLS: Certbot (`python3-certbot-nginx`). Dann `SESSION_COOKIE_SECURE=True`.
 
 ## Meetings / MiroTalk
 
-Separater MiroTalk-SFU-Dienst + `MIROTALK_*` in der Portal-`.env`. Secrets müssen 1:1 zur MiroTalk-Konfiguration passen. Siehe [Meetings](Meetings) und [Einrichtung](Einrichtung).
+Separater MiroTalk-SFU-Dienst + `MIROTALK_*` in der Portal-`.env`. Secrets müssen 1:1 zur MiroTalk-Konfiguration passen.
+
+Vollständige Installationsanleitung: **[Installation-MiroTalk](Installation-MiroTalk)** · Nutzung: [Meetings](Meetings) · Keys: [Einrichtung](Einrichtung).
 
 ## Backups
 

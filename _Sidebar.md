@@ -9,6 +9,7 @@
 ### Schnellstart
 - [Installation](Installation)
 - [OnlyOffice](Installation-OnlyOffice)
+- [MiroTalk / Meetings](Installation-MiroTalk)
 - [Einrichtung](Einrichtung)
 - [Deployment](Deployment)
 

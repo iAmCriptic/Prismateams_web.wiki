@@ -63,8 +63,9 @@ Prismateams ist ein webbasiertes Team-Portal mit einheitlicher Designsprache, mo
 
 1. **[Installation](Installation)** – Ubuntu-Installer (empfohlen) oder manuell  
 2. **[OnlyOffice](Installation-OnlyOffice)** – optionaler Dokumenteneditor  
-3. **[Einrichtung](Einrichtung)** – Setup-Assistent, Keys, Module, MiroTalk  
-4. **[Deployment](Deployment)** – Produktion, Nginx, TLS  
+3. **[MiroTalk / Meetings](Installation-MiroTalk)** – optional Videoanrufe (SFU)  
+4. **[Einrichtung](Einrichtung)** – Setup-Assistent, Keys, Module  
+5. **[Deployment](Deployment)** – Produktion, Nginx, TLS  
 
 Entwicklung lokal:
 

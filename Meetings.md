@@ -9,18 +9,20 @@
   <img src="https://img.shields.io/badge/key-module__meetings-00bcd4?style=flat-square" alt="module_meetings">
 </p>
 
-<p align="center"><a href="Home">Home</a> · <a href="Chat">Chat</a> · <a href="Einrichtung">Einrichtung</a></p>
+<p align="center"><a href="Home">Home</a> · <a href="Chat">Chat</a> · <a href="Installation-MiroTalk">MiroTalk installieren</a> · <a href="Einrichtung">Einrichtung</a></p>
 
 ---
 
 Video-Meetings über **MiroTalk SFU**. Das Modul erscheint in der Navigation nur, wenn `module_meetings` aktiv **und** MiroTalk konfiguriert ist. Eingeführt ab **3.3.9**.
 
+**Installation der Integration:** [Installation-MiroTalk](Installation-MiroTalk) (Docker, `meet.`-Host, Firewall, Portal-`.env`).
+
 ---
 
 ## Voraussetzungen
 
-1. Modul unter **Einstellungen → Admin → Module** aktivieren (`module_meetings`)
-2. MiroTalk SFU betreiben und in `.env` verbinden (siehe unten)
+1. **[MiroTalk SFU installieren](Installation-MiroTalk)** und mit dem Portal verbinden
+2. Modul unter **Einstellungen → Admin → Module** aktivieren (`module_meetings`)
 3. **HTTPS** für echte Kamera/Mikrofon (WebRTC Secure Context)
 
 Ohne gültige MiroTalk-Konfiguration: Modul nicht nutzbar (404 / ausgeblendet).
@@ -57,7 +59,7 @@ Host kann das Meeting **beenden**. Beendete Meetings werden aus der aktiven List
 
 ## MiroTalk (.env)
 
-Vorlage: `docs/env.example`.
+Vollständige Installation: **[Installation-MiroTalk](Installation-MiroTalk)**. Vorlage: `docs/env.example`.
 
 | Variable | Zweck |
 |----------|--------|

@@ -44,7 +44,7 @@ Danach: als Admin unter **Einstellungen → Admin** Module, Rechte und Integrati
 | `REDIS_*` | Multi-Worker / Socket.IO |
 | `ONLYOFFICE_*` | Dokumenteneditor |
 | `FILE_CONVERTER_*` | Dateikonverter (Retention, Parallelität) |
-| `MIROTALK_*` | Video-Meetings (siehe [Meetings](Meetings)) |
+| `MIROTALK_*` | Video-Meetings → [Installation-MiroTalk](Installation-MiroTalk) · [Meetings](Meetings) |
 | `TIMEZONE` | z. B. `Europe/Berlin` |
 
 Vorlage: `docs/env.example`.

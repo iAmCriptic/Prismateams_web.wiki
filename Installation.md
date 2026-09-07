@@ -13,6 +13,7 @@
 <p align="center">
   <a href="Home">Home</a> ·
   <a href="Installation-OnlyOffice">OnlyOffice</a> ·
+  <a href="Installation-MiroTalk">MiroTalk / Meetings</a> ·
   <a href="Einrichtung">Einrichtung</a> ·
   <a href="Deployment">Deployment</a>
 </p>
@@ -99,15 +100,26 @@ Vollständige Vorlage: `docs/env.example`.
 3. Repo nach `/var/www/teamportal` (oder ähnlich), venv, `pip install -r requirements.txt`  
 4. `.env` aus `docs/env.example`  
 5. Gunicorn + systemd + Nginx Reverse-Proxy  
-6. Optional: Redis (`REDIS_ENABLED=True`), OnlyOffice, Media Downloader (FFmpeg)
+6. Optional: Redis (`REDIS_ENABLED=True`), OnlyOffice, **MiroTalk SFU** (Meetings), Media Downloader (FFmpeg)
 
 Ausführlich: `docs/INSTALLATION.md`.
+
+### Optionale Integrationen
+
+| Feature | Wiki |
+|---------|------|
+| OnlyOffice | [Installation-OnlyOffice](Installation-OnlyOffice) |
+| **MiroTalk / Video-Meetings** | [Installation-MiroTalk](Installation-MiroTalk) · Nutzung: [Meetings](Meetings) |
+| Media Downloader | Modul aus + FFmpeg nicht nötig |
+| Dateikonverter | Modul aus + LibreOffice nicht nötig |
+| Redis | `REDIS_ENABLED=False` (bei einem Worker ok) |
 
 ### Optional deaktivieren
 
 | Feature | Env / Hinweis |
 |---------|----------------|
-| OnlyOffice | `ONLYOFFICE_ENABLED=False` → [Installation-OnlyOffice](Installation-OnlyOffice) |
+| OnlyOffice | `ONLYOFFICE_ENABLED=False` |
+| Meetings / MiroTalk | `MIROTALK_ENABLED=False` + ggf. `module_meetings` aus |
 | Media Downloader | Modul aus + FFmpeg nicht nötig |
 | Dateikonverter | Modul aus + LibreOffice nicht nötig |
 | Redis | `REDIS_ENABLED=False` (bei einem Worker ok) |
